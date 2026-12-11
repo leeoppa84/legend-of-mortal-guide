@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활협전 선택지 분기표</title>
+<meta name="description" content="활협전 선택지별 시나리오·보상·인연·결말 66개·업적 22개 분기표와 무공 비급 100개 사전 (v1.0.6001.0, 2026 업데이트 기준)">
+<meta property="og:title" content="활협전 선택지 분기표">
+<meta property="og:description" content="선택지별 시나리오·보상·인연·결말·업적과 무공 비급 사전을 한 표로">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#16130f; --panel:#1f1b16; --line:#3a332a; --text:#e9e2d4; --muted:#a39886; --accent:#c9a45c;
+    --t1:#e8e8e8; --t2:#3fd25e; --t3:#4b95ff; --t4:#b968ff; --t5:#ff8c1a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:14px;line-height:1.55}
+  header{padding:22px 24px 10px;border-bottom:1px solid var(--line)}
+  h1{margin:0 0 4px;font-size:24px;letter-spacing:.04em;color:var(--accent)}
+  .sub{color:var(--muted);font-size:13px}
+  .bar{position:sticky;top:0;z-index:5;background:rgba(22,19,15,.96);backdrop-filter:blur(4px);padding:10px 24px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .legend{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .legend b{color:var(--muted);font-weight:normal;margin-right:2px}
+  .filters{display:flex;flex-wrap:wrap;gap:6px}
+  .filters button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:3px 11px;font:inherit;font-size:13px;cursor:pointer}
+  .filters button.on{background:var(--accent);color:#1a140c;border-color:var(--accent);font-weight:bold}
+  main{padding:14px 24px 40px}
+  .wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+  table{border-collapse:collapse;width:100%;min-width:1250px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+  thead th{position:sticky;top:0;background:#2a241c;color:var(--accent);font-size:13px;white-space:nowrap}
+  td:first-child{white-space:nowrap;color:var(--muted);font-size:13px}
+  tr.year td{background:#2d261c;color:var(--accent);font-size:16px;font-weight:bold;letter-spacing:.06em;padding:9px 12px}
+  tr.year td span{color:var(--muted);font-size:12px;font-weight:normal;margin-left:10px;letter-spacing:0}
+  tr.key td{background:rgba(201,164,92,.07)}
+  .ev{font-weight:bold;color:#f3ead8}
+  .gate{display:inline-block;background:#7a2f22;color:#ffd9cf;font-size:11px;padding:0 6px;border-radius:3px;margin-left:4px;vertical-align:1px}
+  ul{margin:4px 0 0;padding-left:16px}
+  li{margin:2px 0}
+  .r{display:inline-block;border-radius:4px;padding:1px 7px;margin:1px 2px 1px 0;font-size:12.5px;font-weight:bold;border:1px solid;line-height:1.5}
+  .r1{color:#1b1b1b;background:var(--t1);border-color:var(--t1)}
+  .r2{color:var(--t2);background:rgba(63,210,94,.12);border-color:var(--t2)}
+  .r3{color:var(--t3);background:rgba(75,149,255,.13);border-color:var(--t3)}
+  .r4{color:var(--t4);background:rgba(185,104,255,.14);border-color:var(--t4)}
+  .r5{color:var(--t5);background:rgba(255,140,26,.15);border-color:var(--t5);box-shadow:0 0 6px rgba(255,140,26,.35)}
+  .loss{display:inline-block;border-radius:4px;padding:1px 7px;margin:1px 2px 1px 0;font-size:12.5px;color:#ff8f8f;border:1px dashed #ff6b6b;background:rgba(255,80,80,.08)}
+  .ach{display:inline-block;border-radius:4px;padding:1px 7px;margin:1px 2px 1px 0;font-size:12.5px;color:#cfc6b6;border:1px dashed #7d7466}
+  .end{display:inline-block;border-radius:4px;padding:1px 7px;margin:1px 2px 1px 0;font-size:12.5px;color:#f1dcae;border:1px solid #8c7444;background:rgba(201,164,92,.1)}
+  .dead{display:inline-block;border-radius:4px;padding:1px 7px;margin:1px 2px 1px 0;font-size:12.5px;color:#ffb3b3;border:1px solid #8f3a3a;background:rgba(143,58,58,.18)}
+  .up{color:#ff7d6b}.dn{color:#6fa8ff}
+  .src{font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:0 3px;margin-left:2px;vertical-align:1px;white-space:nowrap}
+  .warn{color:#e7b45a;font-size:12px}
+  .route{font-size:11px;color:var(--muted)}
+  section.notes{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+  .card h3{margin:0 0 8px;font-size:15px;color:var(--accent)}
+  .card table{min-width:0;font-size:13px}
+  .card td,.card th{padding:4px 6px}
+  .hidden{display:none}
+  .mg{border-bottom:1px dotted currentColor;cursor:pointer}
+  .mg:hover,.mg:focus{filter:brightness(1.3);outline:none}
+  #mgtip{position:fixed;z-index:30;display:none;width:min(390px,94vw);max-height:72vh;overflow:auto;background:#241f18;border:1px solid var(--accent);border-radius:6px;padding:10px 12px;font-size:12.5px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.55);color:var(--text)}
+  #mgtip .t{font-size:15px;font-weight:bold;color:var(--accent);margin-bottom:4px}
+  #mgtip .t span{font-size:11.5px;color:var(--muted);font-weight:normal;margin-left:8px}
+  #mgtip .k{color:var(--muted);font-size:11.5px;margin-top:7px}
+  #mgtip .sk{background:rgba(75,149,255,.07);border-left:2px solid var(--t3);padding:3px 7px;margin:3px 0}
+  #mgtip .d{color:var(--muted);font-size:11.5px;margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
+  #mgtip .cl{font-size:11px;color:var(--muted);text-align:right;margin-top:6px}
+  .card.wide{grid-column:1/-1}
+  .mgcat{margin:6px 0;line-height:2}
+  .mgcat b{display:inline-block;min-width:44px;color:var(--accent)}
+  .mg.chip{display:inline-block;border:1px solid var(--line);border-bottom:1px dotted var(--muted);border-radius:4px;padding:0 6px;margin:0 4px 0 0;font-size:12.5px;line-height:1.7;background:var(--bg)}
+  .mg.chip small{color:var(--muted);margin-left:4px;font-size:10.5px}
+</style>
+</head>
+<body>
+<header>
+  <h1>활협전 선택지 분기표</h1>
+  <div class="sub">무공 이름(점선 밑줄)에 마우스를 올리거나 누르면 습득 조건·효과·위력이 뜹니다.</div>
+  <div class="sub">위에서 아래로 시간 순서(1년차 → 4년차 → 결말)입니다. 줄마다 <b>무엇을 고르면 → 이야기가 어떻게 바뀌고 → 무엇을 얻고 → 누구와의 인연이 바뀌고 → 어떤 결말로 이어지는지</b>를 적었습니다. 금색 바탕 줄은 큰 갈림길입니다.
+  &nbsp;|&nbsp; 기준: 게임 v1.0.6001.0 데이터 + 공략(2024-07 ~ 2026-12). 결말 66개 조건은 나무위키 '활협전/한청서'(2026-12-01 수정본) 기준. 작성 2026-12-11.</div>
+</header>
+
+<div class="bar">
+  <div class="legend"><b>보상 등급</b>
+    <span class="r r1">일반</span><span class="r r2">고급</span><span class="r r3">희귀</span><span class="r r4">영웅</span><span class="r r5">전설</span>
+    <span class="loss">손실·대가</span><span class="ach">업적(보상 없음)</span><span class="end">결말</span><span class="dead">사망</span>
+  </div>
+  <div class="filters" id="filters">
+    <button data-r="all" class="on">전체</button>
+    <button data-r="공통">공통·문파</button>
+    <button data-r="소사매">소사매(당묵령)</button>
+    <button data-r="용상">용상</button>
+    <button data-r="하후란">하후란</button>
+    <button data-r="엽운상">엽운상</button>
+    <button data-r="우소매">우소매</button>
+    <button data-r="욱죽">욱죽</button>
+    <button data-r="당포의">대사형 당포의</button>
+    <button data-r="서무림맹">서무림맹</button>
+    <button data-r="현공문">현공문·위국</button>
+  </div>
+</div>
+
+<main>
+<div class="wrap">
+<table id="t">
+<thead><tr>
+  <th>시기</th><th>사건 · 고를 것(조건)</th><th>시나리오 변화</th><th>얻는 보상</th><th>인연 변화</th><th>이어지는 결말 · 위험</th>
+</tr></thead>
+<tbody>
+
+<!-- ===================== 1년차 ===================== -->
+<tr class="year"><td colspan="6">1년차 <span>당문 외성 졸개 시절 · 인물을 처음 만나고 호감도를 쌓는 해</span></td></tr>
+
+<tr data-r="공통">
+  <td>매달 초</td>
+  <td><span class="ev">월례 평가(대가족 회의)</span><br>한 달 공헌도가 문턱(초반 50)을 넘었는지 확인</td>
+  <td>사형이 대사로 평가하고 다음 목표(문파 시험·입실 제자)를 알려 줌</td>
+  <td><span class="r r1">심상 +15</span><span class="r r1">단합 ↑</span><span class="loss">공헌도 −50(문턱만큼 소모)</span><span class="src">직접 플레이</span></td>
+  <td>동문과 술자리로 정이 깊어짐</td>
+  <td>1년차에 공헌도 30 이하 · −50 이하 · −100 이하 · −150 이하 때 나오는 이벤트를 모두 본 뒤 "당문의 이름으로 악행을 저지르겠다" → <span class="end">당문의 배신자</span><span class="src">한</span></td>
+</tr>
+
+<tr data-r="엽운상">
+  <td>4월 하순</td>
+  <td><span class="ev">소 사러 가기</span><br>사형 호감 1.5성(15)↑ → <b>엽운주를 돕는다</b><br><span class="warn">공략마다 삼사형/사사형으로 다르게 적힘</span><span class="src">나</span><span class="src">플</span></td>
+  <td>엽씨 남매 첫 만남</td>
+  <td>—</td>
+  <td>엽운상·엽운주와 인연 시작 (필수 아님)</td>
+  <td>—</td>
+</tr>
+
+<tr data-r="우소매">
+  <td>5월~</td>
+  <td><span class="ev">사사형 탄주 미니게임</span>(남제자방)<br>60~99점으로 2등을 두 번</td>
+  <td>—</td>
+  <td>1번째: <span class="r r2">신규 비급(이름 미확인)</span><br>2번째: <span class="r r1">붉은 인형(수집품)</span><span class="src">플</span></td>
+  <td>—</td>
+  <td>—</td>
+</tr>
+
+<tr data-r="공통" class="key">
+  <td>6월 상순</td>
+  <td><span class="ev">장문인 후계자 이벤트</span><span class="gate">갈림길</span><br>선택에 따라 운명점이 달라짐</td>
+  <td>죽음을 고르면 여기서 이야기가 끝남</td>
+  <td><span class="r r4">운명점 +15 또는 +30</span><span class="src">디 2024</span><br><span class="warn">어느 선택이 +30인지는 자료에 없음</span></td>
+  <td>—</td>
+  <td>죽음 선택 → <span class="end">깊이 잠들다</span></td>
+</tr>
+
+<tr data-r="엽운상">
+  <td>8월 상순</td>
+  <td><span class="ev">무목왕의 보물 · 엽씨 남매 구하기</span><br>삼사형 호감 2.5성↑ 또는 강호쾌보 3권 구매 → 한 달 안에 대문 외출, 명성 10↑ → 객잔에서 엽씨 남매 편 → 점창파 전투·당문 방어전 승리</td>
+  <td>엽씨 남매가 당문에 머묾</td>
+  <td><span class="r r3">동료: 엽씨 남매 잔류</span><span class="src">나</span><span class="src">플</span></td>
+  <td>엽운상 루트의 입구</td>
+  <td class="warn">9월 상순까지 못 하면 엽운상 루트 진행 불가</td>
+</tr>
+
+<tr data-r="용상">
+  <td>9월 상순</td>
+  <td><span class="ev">용상 첫 만남(닭 잡기)</span><br>석회 가루를 막아 용상을 돕는다 → <b>석회를 씻어 준다</b>(의술 Lv1 이상이나 해당 물건 필요)</td>
+  <td>정상이면 용상과 통성명</td>
+  <td>—</td>
+  <td>용상 인연 시작. 외성 업그레이드 후 '복온 이야기' 반복, 도덕이 높을수록 유리<span class="src">디 4834</span></td>
+  <td>의술 기능·강호귀역록 없음 + 연단 누적 30 미만이면 실명 → <span class="end">맹인 검객</span><span class="src">디</span></td>
+</tr>
+
+<tr data-r="서무림맹">
+  <td>9월 중순~</td>
+  <td><span class="ev">남제자방 개방·숭산파 충돌</span></td>
+  <td>이부귀·복온 등장</td>
+  <td>—</td>
+  <td>이부귀 <span class="up">↑</span>, 개방 <span class="up">↑</span>, 복온 <span class="up">↑</span> (3년차 서무림맹 결성용으로 3성 목표)<span class="src">플</span></td>
+  <td>—</td>
+</tr>
+
+<tr data-r="공통">
+  <td>10월 · 12월</td>
+  <td><span class="ev">남궁세가 축수연</span><br>10월 선물 결정(이사형 경로 / 대사형 제안 경로) → 12월 연회에서 <b>남궁천을 돕는다</b></td>
+  <td>남궁세가와 엮임</td>
+  <td>—</td>
+  <td>남궁천과 정식 인연 (2년차 탐험대 조건)<span class="src">플</span></td>
+  <td>대사형 제안을 따르고 연회에서 "싫어요, 저는 강호에서 은퇴하겠습니다" + 대사형 호감 35 미만 + 수양 40 미만 → <span class="end">고독사</span><span class="src">한</span></td>
+</tr>
+
+<!-- ===================== 2년차 ===================== -->
+<tr class="year"><td colspan="6">2년차 <span>유학 · 활동 무대가 바뀌는 해</span></td></tr>
+
+<tr data-r="공통 하후란 우소매 욱죽 엽운상" class="key">
+  <td>2월</td>
+  <td><span class="ev">유학 회의</span><span class="gate">큰 갈림길 1</span>
+    <ul>
+      <li><b>공동파 유학</b>: 비천문 / 탈백문 / 철권문 중 소속 선택</li>
+      <li><b>유학 안 감</b> → '집을 떠나는 사건'</li>
+      <li>(8월쯤 따로) 청성파 요양 겸 유학</li>
+    </ul></td>
+  <td>공동파를 고르면 3월부터 공동파(비천전·탈백삼림·철권항 등)에서 생활. 이후 사건 대부분이 소속에 따라 달라짐</td>
+  <td>소속별 전용 수련 장소<span class="src">게</span><br>비천전에서 '수선' 행동 5번 → <span class="ach">업적: 수선은 귀찮아</span><span class="src">풍</span></td>
+  <td>하후란: <b>탈백문 필수</b><br>우소매: 비천문 권장<br>욱죽: 철권문이면 호감 올리기 쉬움<br>엽운상: 유학 가지 않고 가출 → 폐사찰<span class="src">나</span><span class="src">플</span></td>
+  <td>유학 안 감(당문 잔류) + 하산할 때:
+    <ul>
+      <li>객잔에 머물다 방랑자 선택 → <span class="end">부랑자</span></li>
+      <li>은거 선택 → <span class="end">강호 은퇴</span></li>
+      <li>도교 기능 4↑에서 다른 문파 제자 선택 → <span class="end">무궁의 문에 들어, 무극의 들을 노닐다</span></li>
+      <li>엽운상·소사매를 데리고 나갔다 감옥에 남음 → <span class="end">늙도록 갇히다</span> <span class="warn">(현재 달성 불가)</span></li>
+    </ul><span class="src">한</span></td>
+</tr>
+
+<tr data-r="현공문 공통" class="key">
+  <td>3월 상순</td>
+  <td><span class="ev">현공문 입문 → 위국의 비급 선물</span><br>공동파 유학에서 <b>현공문</b>을 고름(장문인 위국이 직접 마중, 별도 조건 없음). 현공문 무공(철비파공)은 못 배우는 대신 위국이 다른 세 문파 비급 중 <b>하나</b>를 고르게 해 줌
+    <ul><li>비천문 《비천각》</li><li>탈백문 《무영조》</li><li>철권문 《철비신권》</li></ul>
+    <span class="src">직접 플레이</span><span class="src">무</span><span class="src">공</span></td>
+  <td>현공동에서 생활. 공용도서관에서 독서 가능(심부는 장파인·사대장문이 있어야 열림)</td>
+  <td>셋 중 하나 (무학 50, 수련 조건 없음):
+    <ul>
+      <li><span class="r r2">비천각</span> 경공 +10, 권장 +5</li>
+      <li><span class="r r2">무영조</span> 경공 +10, 기술 '무영조' · <span class="loss">도덕 −10</span></li>
+      <li><span class="r r2">철비신권</span> 권장 +10, 기술 '철비비권'</li>
+    </ul>
+    현공문 생활: <span class="r r1">권장 고정 상승</span><span class="r r1">학문 상승</span>, 연무대 승리 시 <span class="r r1">학문·권장·구력</span><br>
+    <span class="warn">셋 다 2년차 10월 중순 뒤 사사형에게서도 살 수 있음</span></td>
+  <td>위국 호감이 높으면 연승 때 위국이 기뻐하는 대사, 3성 이하면 위국이 조활을 현공문에 붙잡으려 함</td>
+  <td>—<br><span class="route">고르는 법(추천): 권장은 올리기 어려운 능력치라 권장 빌드면 철비신권·비천각, 경공·암습이면 무영조. 단 무영조는 도덕이 내려가 '좋은 사람' 조건 결말·구명에 불리</span></td>
+</tr>
+
+<tr data-r="공통 엽운상">
+  <td>2년차 (가출 → 폐사찰)</td>
+  <td><span class="ev">폐사찰 루트</span><br>공동파 유학을 가지 않고 가출해 버려진 사찰에 머묾</td>
+  <td>당문 밖에서 지내며 당문과 맞서는 사건이 생김</td>
+  <td>—</td>
+  <td>엽운상 루트로 이어질 수 있음</td>
+  <td><ul>
+    <li>도덕 '악인' 이하 + 당문을 공격해 전투 전승(또는 단체전 패배 후 전투 전승) → <span class="end">당문의 배신자</span></li>
+    <li>당문에 올라갔다 당대경과 시비 → 1차전 패배 → (엽운상이 없거나 호감 낮으면) 이사형이 돕는 2차전도 패배 → <span class="end">못나게 죽다</span></li>
+    <li>8월 중순 당문 습격 알림 → 밤중에 대문으로 외출 → 주사위에서 마주쳤을 때 말문이 막힘 → <span class="end">구차한 연명</span></li>
+    <li>8월 중순 신도룡을 만나 맥을 내주지 않음 → 전투 5턴 안에 승리 + 도덕 중용↑ → <span class="end">스스로 그어만든 감옥</span></li>
+  </ul><span class="src">한</span></td>
+</tr>
+
+<tr data-r="공통">
+  <td>2월~ (유학 안 감)</td>
+  <td><span class="ev">하산 중 용연·천면인마 조우</span><br>두 사람과 싸우기를 고름</td>
+  <td>—</td>
+  <td><span class="ach">업적: 날 때려봐</span><span class="src">디</span></td>
+  <td>—</td>
+  <td>—</td>
+</tr>
+
+<tr data-r="우소매">
+  <td>3월</td>
+  <td><span class="ev">공동파 삼색 전대 전투</span><br>빨리 끝내지 말고 <b>서행이 나타날 때까지 버티기</b><br><span class="warn">공략은 '서생'으로도 씀. 게임 데이터 표기는 '서행'</span></td>
+  <td>서행 등장</td>
+  <td>—</td>
+  <td>서행 <span class="up">↑</span> (못 만나면 탐험대가 안 열릴 수 있음)<span class="src">플</span></td>
+  <td>—</td>
+</tr>
+
+<tr data-r="우소매">
+  <td>3월 하순</td>
+  <td><span class="ev">비천문 충돌</span><br>'폭발한다' → 패배·투항 → 서행과 감옥행 → 탈백문 제안 거절 → 우소매 도움으로 탈출</td>
+  <td>학애(수련 장소) 열림</td>
+  <td><span class="r r2">학애 개방</span><span class="src">플</span></td>
+  <td>우소매 <span class="up">↑</span></td>
+  <td>—</td>
+</tr>
+
+<tr data-r="하후란" class="key">
+  <td>4월 상순</td>
+  <td><span class="ev">옷 도난 사건</span>(탈백문)<br>1차전: 점혈을 피하고 승리 → 2차전: 4합 버티거나 패배 → 3차전: 승패 무관 → 포권 대신 <b>절</b>로 감사</td>
+  <td>하후란이 스승이 됨. 탈백삼림 반복 수련으로 도검·공격력이 크게 오름</td>
+  <td><span class="r r3">스승: 하후란</span><span class="src">나</span><span class="src">디 4834</span></td>
+  <td>하후란 <span class="up">↑</span><br><span class="dn">주의</span>: 우소매 8월 송별 이벤트가 대체되어 우소매 결연이 막힐 수 있음</td>
+  <td>탈백삼림 수련 중 2번 실패 뒤 "사부님이 아름다워서" → 다음 무작위 사건에서 "예쁜 사람" → 주사위로 끌려온 시골 처녀(위국) → 위국 고백 수락(위국 호감 높음) → <span class="end">관직 생활은 어려워</span><br><span class="warn">하후란 호감 35↑이면 설산심법 이벤트로 바뀌어 안 나옴</span><span class="src">한</span></td>
+</tr>
+
+<tr data-r="우소매 공통 하후란">
+  <td>4월 상순</td>
+  <td><span class="ev">공동 탐험대 결성</span><br>우소매 호감 20↑, 남궁천·서행 각 7↑ (2026-10 패치로 완화)</td>
+  <td>4~7월 탐험대 무작위 사건(탈백삼림 등)</td>
+  <td>위국 분기에서 우소매를 고르면 <span class="r r2">공동파 비급(이름 미확인)</span><span class="src">플</span></td>
+  <td>우소매·서행·남궁천 <span class="up">↑</span></td>
+  <td>하후란과 마주치는 분기 → <span class="dead">탐험대 전멸</span> (우소매를 고르면 생존)</td>
+</tr>
+
+<tr data-r="우소매">
+  <td>4~5월 중순</td>
+  <td><span class="ev">학애 화섬전 대련</span><br>무승부 +2, 승리 +1 → 진행도 4 + 우소매 호감 20↑ 뒤 재방문</td>
+  <td>우소매 춤 이벤트, 우소매 전투 연출 추가</td>
+  <td><span class="r r3">기능: 기세 파악</span><span class="r r2">비급: 필사본·선학미종권</span><span class="src">나</span></td>
+  <td>우소매 <span class="up">↑</span></td>
+  <td class="warn">계절 시험 결과로 학애가 닫힐 수 있음 → 5월 중순 전에</td>
+</tr>
+
+<tr data-r="공통">
+  <td>4월 중·하순</td>
+  <td><span class="ev">연무장 행동 2번</span>(단련·청소)으로 5월 상순 연무장에 적오 전투가 고정으로 생김 → 적오를 꺾은 뒤 <b>결혼</b> 선택</td>
+  <td>아미파로 감</td>
+  <td>—</td>
+  <td>혼인</td>
+  <td><span class="end">아미 제자</span><span class="src">한</span></td>
+</tr>
+
+<tr data-r="우소매 욱죽" class="key">
+  <td>4월 상순~6월 하순</td>
+  <td><span class="ev">욱죽 귀향 사건</span><span class="gate">필수</span><br>우소매·욱죽 호감 2성↑. 놓쳐도 5월 하순~6월 하순에 다시 발생(철권항 방문·남은 행동 조건)</td>
+  <td>욱죽의 가짜 결혼식, 고향·가족 이야기</td>
+  <td>—</td>
+  <td>우소매·욱죽 <span class="up">↑</span> (두 루트 공통 관문)<span class="src">나</span><span class="src">플</span></td>
+  <td>—</td>
+</tr>
+
+<tr data-r="우소매 공통 현공문">
+  <td>5월 하순</td>
+  <td><span class="ev">공동파 계절 시험</span><br>앞 두 판 승리 → 마지막 상대로 서행 → 10턴 버텨 무승부</td>
+  <td>서행과 짝 이야기 열림</td>
+  <td><span class="r r2">생활쌍협(서행 인연)</span><span class="src">플</span><br>모든 판 승리 시 <span class="ach">업적: 두각을 나타내다</span><span class="src">풍</span><br>현공문: 계절 시험 3승 → <span class="r r2">비급: 공자검</span>, 3승 + 위국 호감 2성 이하 → <span class="r r2">송사선집</span><span class="src">무</span></td>
+  <td>서행 <span class="up">↑</span></td>
+  <td>—</td>
+</tr>
+
+<tr data-r="우소매 욱죽" class="key">
+  <td>8월 상순</td>
+  <td><span class="ev">유학 종료 송별</span>
+    <ul><li>우소매: 호감 35↑ + 하후란·욱죽·위국보다 높거나 같음 + 하후란 제자 아님</li>
+    <li>욱죽: 호감 30↑ + 우소매·하후란·위국보다 높음</li></ul></td>
+  <td>조건을 채운 인물의 송별 장면</td>
+  <td>—</td>
+  <td>해당 인물 루트 유지 (못 채우면 그 루트 사실상 종료)<span class="src">나</span></td>
+  <td>—</td>
+</tr>
+
+<tr data-r="공통 엽운상 서무림맹">
+  <td>8월쯤</td>
+  <td><span class="ev">청성파 요양 겸 유학</span> 갈지 말지</td>
+  <td>가면 청성파에서 당방과 지냄</td>
+  <td>—</td>
+  <td>감: 당방 인연 → 서무림맹 때 <b>청성파 합류</b><br>안 감: 엽운상 구명 조건 유지<span class="src">나</span></td>
+  <td>상청궁 수행 중 추박의 입문 제의에 <b>제자가 된다</b> → <span class="end">무궁의 문에 들어, 무극의 들을 노닐다</span><span class="src">한</span></td>
+</tr>
+
+<tr data-r="공통 현공문">
+  <td>9~10월</td>
+  <td><span class="ev">강릉 포위전</span><br>강릉 성 밖 싸움 참여<br>(현공문) 왕방주가 도전할 때 주사위 '불길한 자' → 위국 등장 → 조활이 사건 처리 (심계 위국 + 내력 40↑)</td>
+  <td>당포의가 금나라로 향하는 이야기</td>
+  <td><span class="r r2">명성 +15</span><span class="src">디 2024</span><br><span class="r r3">현공문 비전: 철비파공</span>(온부인 음파공으로 디버프를 풀 때 필요)<span class="src">무</span></td>
+  <td>비석방 관계 <span class="dn">↓</span><br>당포의에게 금나라 이야기를 듣고 당중령에게 보고(당중령 호감 30 미만) → 12월 당수홍 생포 조건</td>
+  <td>—</td>
+</tr>
+
+<tr data-r="우소매" class="key">
+  <td>10월 상순</td>
+  <td><span class="ev">강릉전 마지막 날 밤</span><br>'권법을 수련하며 기분 전환' → 복면 여비적(우소매)과 대결 → <b>"나도 같이 갈게"</b></td>
+  <td>우소매와 양양 동행 → 맹선요와 친분</td>
+  <td>—</td>
+  <td>우소매 <span class="up">↑</span>, 맹선요 <span class="up">↑</span><br><span class="dn">주의</span>: 대결에서 이기면 우소매 호감 −1 (딱 35면 위험)<span class="src">나</span><span class="src">플</span></td>
+  <td>—</td>
+</tr>
+
+<tr data-r="우소매 욱죽">
+  <td>10월 중·하순</td>
+  <td><span class="ev">강릉전 뒤 당문 복귀</span>
+    <ul><li>버려진 욱죽을 데려옴 (욱죽 호감 40↑)</li><li>우소매가 당문에 입문</li></ul></td>
+  <td>당문 부엌·연단방·연무장에 해당 인물 이벤트 추가</td>
+  <td><span class="r r3">동료 합류: 욱죽 또는 우소매</span></td>
+  <td>함께 지내며 호감 쌓기</td>
+  <td>—</td>
+</tr>
+
+<tr data-r="공통" class="key">
+  <td>12월 하순</td>
+  <td><span class="ev">당수홍 당문 습격</span><br>생포 조건(하나 이상): 당중령의 비연유성령 / 문파 자산 −9000 때 상관형 방문에서 산삼 받기 / 강릉에서 들은 금나라 이야기 보고 / 하후란 제자</td>
+  <td>생포하면 처형·고문·풀어 주고 이득 얻기 중 선택</td>
+  <td><span class="r r2">산삼</span>(상관형 경로)<span class="src">나</span></td>
+  <td>—</td>
+  <td>습격 때 <b>당문을 배신</b>하고 싸워 이김 + 도덕 낮음 → <span class="end">삶은 개</span><span class="src">디</span></td>
+</tr>
+
+<!-- ===================== 3년차 ===================== -->
+<tr class="year"><td colspan="6">3년차 <span>대사형 · 결혼 비무대회 · 서무림맹 — 인연과 결말이 굳어지는 해</span></td></tr>
+
+<tr data-r="엽운상">
+  <td>1월 초순</td>
+  <td><span class="ev">엽 남매가 떠나려 함</span><br>떠나기 싫어하는 <b>엽운상 편</b>을 든다 (호감 높음 + 2년차 청성 유학 안 감)</td>
+  <td>엽운상이 남음</td>
+  <td><span class="r r4">엽운상 생존</span><br>엽운상 루트에서 주사위로 '저항' → <span class="r r3">비급: 구전잔편</span><span class="src">나</span></td>
+  <td>엽운상 <span class="up">↑</span></td>
+  <td>—</td>
+</tr>
+
+<tr data-r="당포의 공통" class="key">
+  <td>1월</td>
+  <td><span class="ev">대사형 당포의 하산 제안</span><span class="gate">큰 갈림길 2</span>
+    <ul>
+      <li><b>함께 하산</b> → 극락교 매복. 대사형 소생 방법(하나): 명성 50 + 도덕 80 / 신도룡 호감 3성 / 운명점 30을 내고 꿈속 서행에게 "살아있길 바란다"</li>
+      <li><b>당문에 남음</b> → 구명. ① 결의: 의술 Lv5 / 연단 누적 250 / 니교 천도 호감 1 중 하나 ② 시도: 생존점 2↑ (내력 25 +1, 내력 50 +1, 남궁호심결 Lv3 +1, 공력 주입을 거두면 −1)</li>
+    </ul><span class="warn">운명점 요구치는 2026-10-15 패치로 10→30</span><span class="src">나</span></td>
+  <td>하산: 신도룡의 정체(극락교)를 알게 됨. 복온이 동행하면 중독<br>잔류: 구명 중 천등루 살수 습격</td>
+  <td><span class="r r4">대사형 생존</span><span class="r r5">업적 비협귀환 → 하순 행동 +1 (다음 회차에도 적용)</span><span class="src">게</span><br>하산 시 <span class="loss">실혼낙백(전투 10% 행동불능)</span><span class="loss">경맥폐색(내력 대폭 약화)</span></td>
+  <td>하산하면 청성파 직접 영입 불가<br>함께 하산 + 우소매·용상 호감 높음 → 두 사람이 조활을 두고 다툼</td>
+  <td>
+    <ul>
+      <li>구명 점수 부족 → 대사형 사망</li>
+      <li>공동 유학 + 우소매 호감 높음 + 잔류 + 치료 중 우소매 말을 듣고 멈춤 + 의술 5↑ → <span class="end">혼백만이 고향으로 돌아오다</span></li>
+      <li>우소매·욱죽이 당문에 와 있고 심계 욱죽(호감 5↑) + [잔류 후 우소매 협박에 치료 중단(의술 5 또는 연단 누적 250)] 또는 [함께 하산 후 우소매와 싸워 패배] → 귀양, 욱죽이 따라옴 → 고백 안 함 <span class="end">대나무 성</span> / 고백함 <span class="end">강호를 떠나다</span><span class="src">한</span></li>
+      <li>우소매가 당문에 입문한 상태 + 다툼 주사위에서 둘 다 안 놓음(구력 40↑, 체력 60↓) → <span class="dead">몸이 나뉘다</span> + <span class="ach">업적: 몸이 나뉘다</span><span class="src">풍</span></li>
+      <li>하산 후 금오상인에게 이긴 뒤 기절 → <span class="ach">업적: 겁쟁이 구원자</span></li>
+    </ul><span class="src">디</span></td>
+</tr>
+
+<tr data-r="당포의">
+  <td>1월 이후</td>
+  <td><span class="ev">디버프 풀기</span>(하산했을 때)<br>방법 넷 중 하나: 정심당 좌선으로 치유점 10(심상 높을 때) / 엽운상 심상세계 4연전 / 금향궁 온부인 음파공(위국의 철비파공 필요) / 하후란 내력 전승</td>
+  <td>—</td>
+  <td><span class="r r3">실혼낙백·경맥폐색 해제</span><span class="src">나</span></td>
+  <td>—</td>
+  <td>—</td>
+</tr>
+
+<tr data-r="우소매">
+  <td>1월 하순~3월 상순</td>
+  <td><span class="ev">대사형 치료 → 우소매 송별 → 무기 전달</span><br>양양 동행 + 당문 입문 + 우소매 5성↑ + 당문 잔류. 치료 중 <b>'내력을 거두지 않는다'</b></td>
+  <td>우소매가 삼사형에게 무기를 맡기고 떠남 → 비석방 분쟁 뒤 전달</td>
+  <td><span class="r r4">전용 무기: 옥소신비</span>(당문소검 계열 전용)<span class="src">플</span></td>
+  <td>우소매 루트 유지</td>
+  <td>치료를 멈추면 별도 결말</td>
+</tr>
+
+<tr data-r="욱죽 우소매">
+  <td>2월 상순</td>
+  <td><span class="ev">우소매가 당문을 떠남</span>(욱죽 루트)<br>떠난 뒤 욱죽과 대화 → 주사위에서 <b>"너에게 시집가려고 한다"</b> → <b>"영리하게 앞길에 대해 생각해본다"</b></td>
+  <td>욱죽과 새 삶을 꾸림</td>
+  <td>—</td>
+  <td>욱죽</td>
+  <td><span class="end">새로운 보금자리</span><span class="src">한</span></td>
+</tr>
+
+<tr data-r="소사매 엽운상 욱죽">
+  <td>3월</td>
+  <td><span class="ev">대사형 사후 뒷산 수련</span> 최소 5번 → 6번째 사건에서 <b>사사형과 행상</b>(사사형 호감 높음)</td>
+  <td>당문을 떠나 행상 길</td>
+  <td>—</td>
+  <td>심계(마음속 인물)에 따라 갈림</td>
+  <td><ul>
+    <li>심계가 소사매 아님, 또는 소사매 3성 미만 → <span class="end">홀로 늙어 가다</span></li>
+    <li>소사매 3~5성 미만 → <span class="end">서유기</span></li>
+    <li>소사매 5성↑ → <span class="end">천하 만사 적막하노라</span></li>
+    <li>엽운상 5성↑ → 같은 이름의 엽운상판 결말(나무위키명 '자야기군서')</li>
+    <li>욱죽·우소매가 입실 제자로 왔다가 둘 다 떠난 상태 + 심계 욱죽 5성↑ → <span class="end">살아간다는 것</span></li>
+  </ul><span class="src">한</span></td>
+</tr>
+
+<tr data-r="소사매 우소매 욱죽 엽운상 하후란" class="key">
+  <td>5월 상순</td>
+  <td><span class="ev">소사매 결혼 비무대회</span><span class="gate">큰 갈림길 3</span><br>남편감을 구할 때 맨 아래 <b>'부자연스럽게 일어나기'</b> → 다음 날 훼방꾼 <b>금오상인</b>과 대결 (소사매가 "나도 갈래")</td>
+  <td>금오상인을 이기면 욱죽의 동생 욱성 등장 → 공동파 구출전으로 이어짐(우소매·욱죽 루트)</td>
+  <td><span class="ach">업적: 사문의 기둥</span>(금오상인 처치)<span class="src">게</span><span class="src">디</span></td>
+  <td><b>소사매 루트</b>: 호감 50↑ + 주사위 '소사매는 나의 것' (호감 + 성격 + 처세 − 당문 구성원 호감으로 판정)<span class="src">나</span></td>
+  <td><ul>
+    <li>공동파와의 단체전 패배 + 하후란 미입문 + 도덕 중용↑ → <span class="end">원학충사</span></li>
+    <li>금오상인과 단독 결투 2번 패배 → "네 애미를 패주마" → 주사위 3번 성공 → 서행에게 "좋소, 날 데리고 가시오" → <span class="end">깊이 잠들다</span></li>
+    <li>하후란 루트: 패싸움 패배 뒤 하후란과 공동파에 가서 금오상인 격파 → <span class="end">은원의 끝자락</span></li>
+  </ul><span class="src">한</span></td>
+</tr>
+
+<tr data-r="엽운상" class="key">
+  <td>5월 상순</td>
+  <td><span class="ev">엽운상 루트 결판</span><br>구전잔편 10등급 → 적멸삼마지(불학 2, 심상 60, 무학 100) + 엽운상 심계·호감 50↑ → 비무대회 난동에 '온건하게 대응' 3번 → 다음 전투 8회합 버텨 무승부</td>
+  <td>엽운상과 절벽 추락 → 적멸삼마지로 엽운상의 마음속에 들어가 4연전</td>
+  <td><span class="r r4">무공: 적멸삼마지</span><span class="r r4">엽운상 결연</span><span class="r r3">디버프 해제</span><span class="src">나</span></td>
+  <td>엽운상 결연. 돌아오면 소사매는 이미 혼인해 떠났고 하후란은 만나지 못함</td>
+  <td><ul>
+    <li>8회합 전에 이기거나 지면 배드 엔딩. 철관도인과의 전투에서 이기면 → <span class="end">고독사</span></li>
+    <li>적멸삼마지 직후 연전에서 한 번이라도 지면 (동반 사망) → <span class="end">당신과 함께</span></li>
+  </ul><span class="src">한</span></td>
+</tr>
+
+<tr data-r="우소매 욱죽" class="key">
+  <td>5월 상순</td>
+  <td><span class="ev">공동파 내전</span><br>진혼옥에서 우소매·욱죽 구출 → 형홍 격파
+    <ul><li>우소매: 입마한 우소매와 1차전 7~8턴 버티기(쓰러뜨리지 말 것) → 2차전 구공 5번 → 대화에서 "물론이지, 가고 싶은 곳 어디든 가도 돼" → "끝끝내 받지 않는다"</li>
+    <li>욱죽: 사호법 연전 승리·무승부 → 금오상인 재대결 15턴 안에 승리 → "나한테 선택권이 있었나?" → "끝끝내 받지 않는다"</li></ul></td>
+  <td>조활에게 공동파 장파인 자리가 제안됨</td>
+  <td><span class="r r4">결연 증표: 소매의 머리끈</span>(우소매)<span class="src">플</span></td>
+  <td>우소매 또는 욱죽 결연</td>
+  <td><ul>
+    <li>우소매: 폭주한 우소매에게 패배 → <span class="end">신의 부재증명</span></li>
+    <li>우소매: 2차전에서 구공으로 깨우지 않고 이겨 버림 → <span class="end">수선(修仙)</span></li>
+    <li>우소매: 이긴 뒤 장파인의 이름으로 곁에 남으라고 명령 → <span class="end">공동 장파인</span></li>
+    <li>욱죽: 마지막 결전에서 욱죽과 둘이 도망쳐 나감 → <span class="end">평범한 비극</span></li>
+    <li>욱죽: 이긴 뒤, 장파인 아내 처우를 걱정하는 욱죽에게 "공동사주를 모두 아내로 맞는 게 미덕" → <span class="end">무공을 창시하다</span></li>
+    <li>둘 다: 결전 뒤 위국·단하자·사대호법의 장파인 취임 요청 수락 → <span class="end">공동 장파인</span></li>
+    <li>15턴 넘기면 우소매 자멸</li>
+  </ul><span class="src">한</span><span class="src">플</span></td>
+</tr>
+
+<tr data-r="하후란" class="key">
+  <td>5월 하순~7월 중순</td>
+  <td><span class="ev">하후란과 설산행</span><br>하후란 호감 높음 → 월말 회의에서 설산행 → 7월 제삼향 은원 정리 → <b>계속 저항</b>: 주사위 4번(하후란 호감 1단계당 +10), 4번째에 '저항한다' / 술(후아주·국화주)이 있으면 판정 3번 추가 → 마지막에 하후란과 싸워 이김</td>
+  <td>하후란이 내공을 넘겨주고 죽으려 함</td>
+  <td><span class="r r3">내력 전승 · 디버프 해제</span>(하후란이 죽어도 적용)<br><span class="r r4">하후란 생존 · 결연</span><span class="src">나</span></td>
+  <td>하후란 부부</td>
+  <td>두 번째 판정부터 실패하면 하후란을 살릴 수 없음</td>
+</tr>
+
+<tr data-r="용상 우소매 공통">
+  <td>8월 중순~9월 하순</td>
+  <td><span class="ev">무림대회 · 금향궁 초대</span><br>용상 호감 20↑(초대까지) → 40↑면 밤 산책에서 용상의 심마 확인(도덕 '악인' 이하면 솔직히 말하기)</td>
+  <td>금향궁 방문. 궁주와 서행의 대화를 엿들을 수 있음</td>
+  <td>우소매 루트·화중선 선택에 따라 <span class="r r3">비급: 현촉심경</span><span class="src">플</span><br>금향궁 호감 6성↑ + 궁주 대화에서 "소협, 멈추시오" → 궁주와 서행의 대화 엿듣기 → <span class="ach">업적: 인간도</span><span class="src">풍</span></td>
+  <td>용상 <span class="up">↑</span></td>
+  <td>당문 회의에서 자신을 장문인으로 추천 + 무림대회에서 남궁원이 맹주를 사퇴할 때 "내가 맹주가 되겠다" → <span class="ach">업적: 야심만만</span><span class="src">풍</span></td>
+</tr>
+
+<tr data-r="엽운상">
+  <td>3년차 풍우산 무림대회</td>
+  <td><span class="ev">엽운상을 데리고 무림대회</span><br>문파 지지·적대 주사위에서 적대가 지지보다 많아 당문이 공적으로 몰림 → 엽운상이 나서게 함</td>
+  <td>엽운상이 꾀로 조화를 죽임</td>
+  <td><span class="ach">업적: 악은 악으로</span><span class="src">풍</span></td>
+  <td>엽운상 루트에선 공동파가 확정 적대. 개방은 이부귀·번소천 호감이 높으면 당문 편이라, 그 경우 주사위에서 적대가 1번 이상 더 나와야 함</td>
+  <td>—</td>
+</tr>
+
+<tr data-r="용상">
+  <td>9월 하순~12월</td>
+  <td><span class="ev">용상 심마 깨우기</span><br>뒷산에서 수련 대신 <b>땔감</b> → 심마에 휩싸인 용상과 비무(호감 높음 + 심상 33↑) → 대화 '마음속 이야기' 주사위 60↑ → '심마'에서 <b>"당신입니다"</b></td>
+  <td>용상이 마음을 엶</td>
+  <td>용상의 용기 +1 (각성용)</td>
+  <td>용상 결연 (약식 부부)<span class="src">나</span></td>
+  <td>—</td>
+</tr>
+
+<tr data-r="공통">
+  <td>12월 하순</td>
+  <td><span class="ev">당문회의 '문파시험'</span>(2회차 이후)<br>1년차 6월 회의에서 대사형 지지 → 기절 후 "글러먹은 삶" / 3년차 12월 '문파시험'에서 자신이 주관자, 학문·구력 40 초과 / 남제자방 연애편지 약속 수락 → 주사위 '일반 사매'</td>
+  <td>—</td>
+  <td>—</td>
+  <td>—</td>
+  <td>도덕 50 초과 → <span class="end">독선기신</span><span class="src">한</span></td>
+</tr>
+
+<tr data-r="서무림맹 공통 하후란 용상 우소매 욱죽" class="key">
+  <td>12월 중순</td>
+  <td><span class="ev">서무림맹 결성</span><span class="gate">큰 갈림길 4 · 결말 대분류</span>
+    <ul>
+      <li><b>제안</b>(하나): 금오상인 사망 + 전술 Lv8 / 학문 60 + 전술 Lv5 / 이부귀 호감 20 + 개방 호감 2</li>
+      <li><b>설득</b>(1곳 이상): 개방(당유원 파견 또는 연무장에서 이부귀와 대화) · 아미(복온 20↑, 또는 당삼·당교교, 또는 당승) · 청성(하산 안 했으면 직접, 또는 당방) · 공동(금오상인 사망 후 파견, 또는 욱죽·우소매)</li>
+    </ul><span class="warn">제안 조건은 v1.0.6000.5에서 바뀜</span><span class="src">나</span></td>
+  <td>결성하면 4년차 '동서무림맹 결전' → 서행과 최종결전. 못 하면 당문 혼자 포위전</td>
+  <td><span class="r r4">동맹 문파 합류</span></td>
+  <td>이부귀·개방 루트로 영입하면 이부귀 반대파 개방만 오거나, 이부귀가 직접 합류<br>온부인 고민 주사위 50↑ → 용상의 용기 +1</td>
+  <td>결성 안 하고 <b>문파 해산</b>(당문의 미래를 정하는 사건):
+    <ul><li>기본 → <span class="end">강호 은퇴</span></li>
+    <li>하후란 루트 + 도덕 '좋은 사람'↑ → <span class="end">전설의 인물</span></li>
+    <li>용상: 뒷산 대화에서 고백 → 결투 승리 → 재차 강요 → <span class="end">바다를 쫓는 자</span></li>
+    <li>우소매 루트: 도덕 '악인' 이하 → <span class="end">산중노인</span> / 중용↑ 은퇴 → <span class="end">무릉도원</span> / 부엌에서 우소매와 대화 후 "공동으로 가자. 괜찮네." → <span class="end">매국노</span></li>
+    <li>욱죽 루트: 도덕 '악인' 이하 → <span class="end">혈하도</span> / 중용↑ + 대장간에서 욱죽과 대화 후 "아니, 이제 강호엔 별 흥미가 없어" → <span class="end">추신선</span> (같은 조건의 <span class="end">재세봉추</span>는 현재 달성 불가)</li>
+    <li>우소매·욱죽 루트: 부엌(우소매)이나 대장간(욱죽)에서 "공동으로 가자" → <span class="end">공동 장파인</span></li>
+    <li>위국 루트 → <span class="end">산림의 은자</span> <span class="warn">(현재 달성 불가)</span></li></ul><span class="src">한</span></td>
+</tr>
+
+<!-- ===================== 4년차 ===================== -->
+<tr class="year"><td colspan="6">4년차 <span>동서무림맹 결전 · 서행과의 최종결전</span></td></tr>
+
+<tr data-r="용상">
+  <td>1월 하순</td>
+  <td><span class="ev">용상과 부부의 연</span><br>용연과 2:1 전투(승패 무관), 용상과 전투는 깨달음 기술 Lv4 전에 지지 말 것</td>
+  <td>4년 1월 하순 용상이 비둘기 편지를 보냄 = 루트 완료 확인</td>
+  <td><span class="r r4">용상 어머니의 검: 진람</span>(용상의 용기 +1)<span class="src">나</span></td>
+  <td>용상 결연 확정</td>
+  <td>용기 2점이면 결전에서 '정의롭고 늠름한 용상'으로 각성</td>
+</tr>
+
+<tr data-r="우소매 공통">
+  <td>2월 상순~</td>
+  <td><span class="ev">서행의 찻집</span><br>계절 시험의 생활쌍협 + 서행 4성↑ + 서무림맹 결성</td>
+  <td>서행이 찻집에 홀로 찾아옴</td>
+  <td><span class="r r3">비급: 태백선적</span><span class="src">플</span></td>
+  <td>서행 <span class="up">↑</span></td>
+  <td>—</td>
+</tr>
+
+<tr data-r="소사매 용상 하후란 엽운상 우소매 욱죽" class="key">
+  <td>최종전 직전</td>
+  <td><span class="ev">여러 명과 동시 연애한 결과</span></td>
+  <td>연인끼리 부딪침</td>
+  <td>—</td>
+  <td><ul>
+    <li>소사매+하후란: 하후란이 "제삼향을 기억하느냐" → 이겨도 떠남</li>
+    <li>소사매+용상 / 엽운상+용상: 용상이 싸움을 걸고 떠남</li>
+    <li>하후란+용상(+소사매): 둘이 싸움을 걸고 떠남, 소사매만 남음</li>
+    <li>욱죽·우소매+용상: 용상이 거절하고 떠남</li>
+    <li>욱죽↔우소매: 사건이 겹쳐 심계를 바꾸면 둘 다 실패</li>
+  </ul><span class="src">나</span></td>
+  <td>하후란이 낀 동시 연애에서 하후란에게 지면 <span class="dead">사망(생사부)</span></td>
+</tr>
+
+<tr data-r="서무림맹 공통 욱죽 엽운상" class="key">
+  <td>2월 중순</td>
+  <td><span class="ev">동서무림맹 결전</span>(결성했을 때)<br>작전: 당문 출격 / 삼사형 호위 / 먼저 하산 후 구원. 우소매 결연 시 대사형으로 변장한 우소매 등장('삼사형 호위' 권장)</td>
+  <td>주사위로 전황(패색 / 팽팽함) 결정</td>
+  <td>—</td>
+  <td>용상 결연 시 상관준·상무우 전투에서 '정의롭고 늠름한 용상' → 용상 각성</td>
+  <td><ul>
+    <li>첫 전투·결투 패배 → <span class="end">강개취의</span></li>
+    <li>삼사형 호위 후 패배 / 출격 후 승리 → <span class="end">뜻을 위해 죽다</span></li>
+    <li>출격 후 외곽 방어 패배 → <span class="end">전멸</span></li>
+    <li>하후란 동반 + 하후란 말을 따름 → <span class="end">산송장</span></li>
+    <li>남궁심 2성↑ + 남궁심 이벤트를 본 뒤 마지막 전투에서 아군 병력 소모(또는 삼사형 호위 후 단체전 패배) → <span class="end">상갓집 개</span></li>
+    <li>엽운상 루트 + 금염주 획득 + 대사형 못 살림 → 외성 방어 → 당문 복귀 → "전황이 치열" → 상관준에게 패배 → <span class="end">상갓집 개</span></li>
+    <li>욱죽 루트 + 결성 + 최종 전투에서 외성 방어 전투 2번 → <span class="end">청산은 그대로인데</span></li>
+  </ul><span class="src">한</span></td>
+</tr>
+
+<tr data-r="서무림맹 공통 소사매 용상 하후란 엽운상 우소매 욱죽" class="key">
+  <td>3월 상순</td>
+  <td><span class="ev">서행과 최종결전 — 서무림맹 결성함</span></td>
+  <td>서행과 1:1 결투</td>
+  <td>승리 후 서행을 용서하거나 책임을 물음 → <span class="r r5">업적 무림전기 → '수렴의 힘'(운명 주사위의 최댓값·최솟값 조절) 개방</span><span class="src">게</span><span class="src">풍</span><br>연인별 업적(서행 격파 시): <span class="ach">소사매 '당문의 사위'</span><span class="ach">하후란 '설산파 대제자'</span><span class="ach">용상 '망우협려'</span><span class="ach">엽운상 '마왕의 수하'</span><span class="ach">우소매 '절매수'</span><span class="ach">욱죽 '한 집안의 가장'</span><span class="src">풍</span></td>
+  <td>연인과 함께 맞는 결말</td>
+  <td>승리 → <span class="end">무림전기</span> (공략명 '무림 전설')<br>패배 → <span class="end">그대가 원하는 강호를 가네</span></td>
+</tr>
+
+<tr data-r="공통 소사매 용상 하후란 엽운상 우소매 욱죽 당포의" class="key">
+  <td>3월 상순</td>
+  <td><span class="ev">서행과 최종결전 — 결성 못 함(당문 단독 포위전)</span></td>
+  <td>당문만으로 포위전을 버팀</td>
+  <td>서행과 싸움 → <span class="r r5">업적 최후의 암기 → 중순 행동 +1</span><span class="src">게</span><br>당문을 지키며 포위전에서 싸움 → <span class="ach">업적: 여기가 내 집이다</span>(강개취의 결말을 봐야 열림)<span class="src">풍</span></td>
+  <td>이기면 <b>그때 곁에 있는 사람</b>에 따라 결말이 갈림 →</td>
+  <td>패배 → <span class="end">당문의 암기</span><br>승리 + 동반자:
+    <ul>
+      <li>소사매 → <span class="end">당문의 불씨</span></li>
+      <li>하후란 → <span class="end">총애를 잃다</span></li>
+      <li>용상 → <span class="end">닭다리 대부호</span></li>
+      <li>엽운상 → <span class="end">신주의 나그네</span></li>
+      <li>우소매 → <span class="end">소매의 애장품</span></li>
+      <li>욱죽 → <span class="end">천고의 명장</span></li>
+      <li>상관형 → <span class="end">일대를 주름잡는 부호</span> <span class="warn">(현재 달성 불가)</span></li>
+      <li>위국 → <span class="end">세상에 숨은 큰 선비</span> <span class="warn">(현재 달성 불가)</span></li>
+      <li>없음 + 대사형 살림 → <span class="end">상성 이인조</span> (행동 +1 업적 3개를 한 회차에 얻기 좋아 첫 회차 추천)</li>
+      <li>없음 + 대사형 못 살림 → <span class="end">최후의 당문 제자</span></li>
+    </ul><span class="src">한</span></td>
+</tr>
+
+<!-- ===================== 회차 ===================== -->
+<tr class="year"><td colspan="6">회차 전체 <span>언제든 / 회차가 끝난 뒤</span></td></tr>
+
+<tr data-r="공통 소사매 용상 하후란 엽운상 우소매 욱죽">
+  <td>수시</td>
+  <td><span class="ev">변심의 꿈</span><br>심계(마음속 인물)가 아닌 인물과 친해질 때마다 숨은 변심 값 +1~2 → 10이 되면 꿈에서 심계를 바꿀 수 있음</td>
+  <td>연애 대상이 바뀜</td>
+  <td>심계 변경 이벤트를 한 번 이하로 보고 클리어 → <span class="ach">업적: 일편단심</span><span class="src">풍</span><br>아직 못 만난 사람 선택(또는 처음 거울에서 '괜찮다') → <span class="ach">업적: 내가 최고야</span></td>
+  <td>운명점 100↑이면 '비단 주머니' 선택지로 서행을 심계로 삼을 수 있음<span class="src">나</span></td>
+  <td>—</td>
+</tr>
+
+<tr data-r="공통">
+  <td>수시</td>
+  <td><span class="ev">사망 · 결말 달성</span></td>
+  <td>사망 = 게임 오버(자동 저장에서 재시작)</td>
+  <td>결말 5개를 모을 때마다 <span class="r r4">운명점 +20</span> (다음 회차 시작 능력치·성향·호감도 조정)<span class="src">한</span></td>
+  <td>—</td>
+  <td>게임 데이터상 사망 장면 약 120종</td>
+</tr>
+
+<tr data-r="공통" class="key">
+  <td>첫 회차 끝</td>
+  <td><span class="ev">결말 하나를 처음 봄</span>(첫 회차 완료)</td>
+  <td>2회차부터 새 요소</td>
+  <td><span class="r r5">업적 '운명은 정해져 있다': 2주차 요소 개방 · 상순 행동 +1 · 운명점 +2</span><span class="src">게</span></td>
+  <td>—</td>
+  <td>—</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<section class="notes">
+  <div class="card wide">
+    <h3>무공 사전 — 비급 100개 (이름을 누르거나 마우스를 올리면 자세히)</h3>
+    <p class="route">숫자는 무학 점수(15·25·50·80, 클수록 상급 비급으로 보임 — 추정). 정보 상자에는 익히면 오르는 능력치, 수련 조건, 전투 기술의 효과(위력), 얻는 법이 나옵니다.<br>
+    전투 명령 5가지: <b>찌르기</b>(무기 공격) · <b>구공</b>(말로 도발해 기력을 깎음) · <b>맞을 준비</b>(방어) · <b>암기</b>(던지는 무기, 중독·마비) · <b>절초</b>(기력을 많이 쓰는 필살기). 가위바위보처럼 서로 이기고 지는 관계가 있습니다.<br>
+    위키 표에는 '피해량 몇'처럼 숫자로 된 위력은 거의 없고, 기술이 바꿔 주는 명령과 걸리는 상태(예: 진감 = 방어 −50%, 받는 피해 1.5배)로 적혀 있습니다.</p>
+    <div id="mglist"></div>
+  </div>
+  <div class="card">
+    <h3>보상 색 기준 (흰 → 초 → 파 → 보 → 주)</h3>
+    활협전에는 아이템 희귀도 색이 따로 없어서(게임 데이터의 번역 표에 희귀도 항목이 없음), <b>그 보상이 게임에 끼치는 무게</b>로 나눴습니다.
+    <table>
+      <tr><td><span class="r r1">일반</span></td><td>심상·은자·공헌도·단합, 작은 능력치·성향 변화, 수집품</td></tr>
+      <tr><td><span class="r r2">고급</span></td><td>일반 비급, 명성 큰 폭 상승, 장소 개방, 인연 표식(생활쌍협)</td></tr>
+      <tr><td><span class="r r3">희귀</span></td><td>동료 합류, 스승, 특별 비급(구전잔편·현촉심경·태백선적), 기능 획득, 디버프 해제</td></tr>
+      <tr><td><span class="r r4">영웅</span></td><td>결연(연인 확정), 전용 무기·증표, 핵심 인물 생존, 동맹 결성, 운명점</td></tr>
+      <tr><td><span class="r r5">전설</span></td><td>회차를 넘어 남는 보상(행동 횟수 +1, 2주차 개방, 수렴의 힘)</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>출처 표시</h3>
+    <table>
+      <tr><td><span class="src">게</span></td><td>게임 파일 직접 확인(v1.0.6001.0의 결말·업적 이름과 업적 보상 문구)</td></tr>
+      <tr><td><span class="src">한</span></td><td>나무위키 미러 '활협전/한청서'(결말 도감, 2026-12-01 수정본) — 결말 66개 조건은 이 문서를 우선함</td></tr>
+      <tr><td><span class="src">나</span></td><td>나무위키 미러 '활협전/주요사건' (2026-12-06 수정본)</td></tr>
+      <tr><td><span class="src">풍</span></td><td>나무위키 미러 '활협전/풍운사'(업적, 2026-10-24 수정본)</td></tr>
+      <tr><td><span class="src">무</span> <span class="src">공</span></td><td>나무위키 미러 '활협전/무공비급'(2026-12-09) · '활협전/등장인물/공동파'(2026-12-09)</td></tr>
+      <tr><td><span class="src">무공 상자</span></td><td>나무위키 미러 '활협전/무공비급'(2026-12-09) · '활협전/기술'(2026-10-28). 위키가 쓴 정보 시트와 한글패치 1.6 설명 기준</td></tr>
+      <tr><td><span class="src">디</span></td><td>디시 무협게임 갤러리 공략 4 (2024-07-28) · 활협전 갤러리 4834 (2024-08-11)</td></tr>
+      <tr><td><span class="src">플</span></td><td>게임플 '우소매 루트 완전 공략' (2026-10-22)</td></tr>
+      <tr><td><span class="src">직접 플레이</span></td><td>직접 플레이하며 확인한 게임 화면</td></tr>
+    </table>
+    <p class="warn">2024년 공략의 조건은 이후 패치로 바뀌었을 수 있습니다. 공략 이름과 게임 속 결말 이름은 게임 데이터 쪽으로 맞췄습니다(예: 공략 '무림 전설' = 게임 '무림전기').</p>
+  </div>
+  <div class="card">
+    <h3>2026년 추가 결말 16개 — 표 안 위치</h3>
+    <table>
+      <tr><td>2년차 폐사찰 루트</td><td><span class="end">못나게 죽다</span><span class="end">구차한 연명</span><span class="end">스스로 그어만든 감옥</span></td></tr>
+      <tr><td>3년차 2월 우소매가 떠남</td><td><span class="end">새로운 보금자리</span></td></tr>
+      <tr><td>3년차 3월 뒷산 행상</td><td><span class="end">살아간다는 것</span></td></tr>
+      <tr><td>3년차 5월 엽운상 결판</td><td><span class="end">당신과 함께</span></td></tr>
+      <tr><td>3년차 5월 공동파 내전</td><td><span class="end">신의 부재증명</span><span class="end">수선(修仙)</span><span class="end">평범한 비극</span><span class="end">무공을 창시하다</span><span class="end">공동 장파인 ×2</span></td></tr>
+      <tr><td>3년차 12월 문파 해산</td><td><span class="end">추신선</span><span class="end">매국노</span><span class="end">공동 장파인</span></td></tr>
+      <tr><td>4년차 2월 동서무림맹 결전</td><td><span class="end">청산은 그대로인데</span></td></tr>
+    </table>
+    <p><b>현재 달성 불가</b>(한청서 표시, 8개): 회강에 은거하다 · 파멸을 부르는 음공 · 청춘의 끝자락, 꿈의 찌꺼기 · 늙도록 갇히다 · 재세봉추 · 산림의 은자 · 일대를 주름잡는 부호 · 세상에 숨은 큰 선비.<br>2024년 공략에서 '불가'였던 신주의 나그네 · 소매의 애장품 · 천고의 명장 · 당문의 배신자는 지금은 가능합니다.</p>
+    <p>업적 22개도 모두 표에 들어 있습니다(나무위키 '활협전/풍운사' 2026-10-24판). 게임 데이터의 '마왕의 수하'는 위키에 '마왕의 조수'로 적혀 있습니다. 행동 횟수·운명점·수렴의 힘 같은 실제 보상이 있는 업적은 4개뿐이고, 모두 다음 회차부터 적용됩니다.</p>
+  </div>
+  <div class="card">
+    <h3>못 채운 부분</h3>
+    <ul>
+      <li>선택지마다 호감도가 몇 점 오르내리는지는 공략에도 대부분 "상승"으로만 적혀 있어 수치를 넣지 못했습니다.</li>
+      <li>소사매·상관형·위국 루트의 중간 사건은 자료가 적습니다.</li>
+      <li>장문인 후계자 이벤트에서 어느 선택이 운명점 +30인지 자료에 없습니다.</li>
+      <li>공략 3편(스토리 타임라인)과 바하무트 중국어 공략은 참고하지 못했습니다.</li>
+      <li>결말 조건은 위키 기준입니다. 게임 안에서 직접 달성해 확인한 것은 아닙니다.</li>
+    </ul>
+  </div>
+</section>
+<footer style="margin-top:22px;color:var(--muted);font-size:12px;line-height:1.7;border-top:1px solid var(--line);padding-top:12px">
+  마지막 수정: 2026-12-11 · 게임 버전 v1.0.6001.0 기준 · 제작자 블로그: <a href="https://blog.naver.com/leeoppaoppa" style="color:var(--accent)">blog.naver.com/leeoppaoppa</a><br>
+  결말·업적·무공 정보 일부는 나무위키(나무모에 미러) '활협전' 문서들을 참고·인용했으며, 해당 내용은 <a href="https://creativecommons.org/licenses/by-nc-sa/2.0/kr/" style="color:var(--accent)">CC BY-NC-SA 2.0 KR</a> 조건을 따릅니다. 이 페이지도 비영리로만 공유합니다.<br>
+  활협전(Legend of Mortal) 게임의 권리는 개발사 Obb Studio에 있습니다.
+</footer>
+</main>
+
+<script>
+  const btns=[...document.querySelectorAll('#filters button')];
+  const rows=[...document.querySelectorAll('#t tbody tr')];
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    btns.forEach(x=>x.classList.toggle('on',x===b));
+    const r=b.dataset.r;
+    rows.forEach(tr=>{
+      if(tr.classList.contains('year')) return;
+      const tags=(tr.dataset.r||'').split(' ');
+      tr.classList.toggle('hidden', r!=='all' && !tags.includes(r));
+    });
+  }));
+</script>
+<script type="application/json" id="mgdata">{"books": {"운소뇌정벽력도": {"cat": "도검", "score": "50", "cond": "도검≥20", "src": "1. 공동파 유학을 하지 않고 집을 떠나 객잔에서 머무를 때 용연과의 만남 후 용연이 선물(용연 호감도가 4 미만이고 심상이 35 이상이며 성정이 용감 이상이고 외성 제자임을 말함)\n2. 사사형이 판매 (제3년 4월 상순 이후)", "속성": ["도검+10, 경공-5"], "기술": ["벽력도"], "영향": ["성정+5"], "desc": "전조의 대협 뇌첨이 창안했다. 패기 넘치는 명칭대로 초식 또한 조금도 애매모호하지 않고, 초초마다 크고 활달하여 마치 구천의 벼락이 떨어지는 기세와 같다. 칼을 뽑을 때는 목이 터져라 고함을 지르며, 적의 호체기진을 무너뜨린다."}, "유성검보": {"cat": "도검", "score": "80", "cond": "성정＞60\n도검＞20\n경공＞20", "src": "사사형이 판매 (제3년 4월 상순 이후)", "속성": ["도검+10, 경공+10"], "기술": ["질여풍, 삽답유성검"], "영향": ["성정+5"], "desc": "점창파의 심오한 검결로, 검광이 유성처럼 달리며 일사천리로 쏟아진다. 표일함을 추구하지 않고 오직 순간 발동만을 추구한다. 쾌검이란 두 글자를 궁구하여 몸과 검이 하나가 되고, 의지와 발동이 함께 나아가 그림자조차 몸놀림을 따라잡지 못할 정도로 빠르다.\n'발을 딛고, …"}, "번랑도법": {"cat": "도검", "score": "25", "cond": "-", "src": "1. 제1년 10월 상순 하산 중 복운이 허대경 사건에 개입하는 도중, 주사위 결과가 악인을 두려워하는 것으로 나올 시 전투 승리 후 허대경에게 구매하거나 요구 가능\n2. 사사형이 판매 (제2년 10월 중순 이후)", "속성": ["도검+5"], "기술": ["번랑도법"], "영향": ["도덕-5, 성정+5, 처세+5"], "desc": "복건 지역에서 활동하는 창방 제자들이 익히는 무공이다. 창방의 배후에는 상관세가가 있다는 건 누구나 알고 있는 비밀이며, 이 번랑도법 역시 상관가의 가전 도법을 변형하여 만든 것이다.\n다만 일부러 칼 대신 노와 삿대로 연습하게 하여 다른 출처인 듯 위장했으나, 그 탓에…"}, "군자논검": {"cat": "도검", "score": "80", "cond": "유학 Lv3", "src": "사사형이 판매 (제3년 4월 상순 이후)", "속성": ["도검+5, 학문+8"], "기술": ["유학 Lv1, 군자의 풍모"], "영향": ["처세→50"], "desc": "일대 유협 증문 선생의 저작으로, 사서오경십삼경을 총결하여 군자가 홀로 있을 때를 삼가야 함을 논하였다. 마음에서 시작하여 몸에 표현되고, 앎에서 시작하여 예에 형성되며, 거만하지도 비굴하지도 않고, 언행이 일치한다. 세월이 흘러도 그에 의해, 강산이 바뀌어도 그대를 …"}, "원앙권검보": {"cat": "도검", "score": "25", "cond": "-", "src": "제2년 12월 하순에 장문인이 깨어날 때, 장문인과의 호감도가 높지 않아 전당 내에 남지 못하고, 이후 장문인이 삼사형에게 명령을 내리면 하산을 도와줌. 하산 중 두 번째 그룹 제자들과 만남, 주사위 결과가 80 이상일 시 전투 후 획득", "속성": ["도검+5, 권장+3"], "desc": "아미와 당문의 협객 부부가 폐관수련하며 창안한 합격술. 한 사람은 권법을, 한 사람은 검법을 사용하여 서로 보완하고 화합하니, 마음이 통할수록 위력이 더욱 강해진다. 당신은 비급을 가지고 있지만, 짝이 없다."}, "참천흑익쌍룡검": {"cat": "도검", "score": "15", "cond": "-", "src": "1. 심계가 당묵령일 때 소사매 무술 대회 사건 중 획득\n2. 사사형이 판매 (제3년 4월 상순 이후)\n3.청성파 루트. 9월 중순 수련 이벤트에서 점창봉법을 얻은후, 10월 중순으로 넘어가면 발생하는 이벤트에 \"오른손에 흑룡검\" 주사위 선택시", "속성": ["도검+2, 구력+3"], "영향": ["성정+3, 처세+3"], "desc": "도검을 두 손에 각각 들어야 시전할 수 있으며, 이름은 과장되어 있지만 기술 자체는 겉만 화려하고 실속이 없어 보인다. 기세로만 한바탕 마구 베어대는데, 의외로 많은 사람들이 이 수법에 당한다."}, "공자검": {"cat": "도검", "score": "80", "cond": "유학 Lv1", "src": "공동파 유학 중 현공문에 가입한 후, 계절 시험에서 3번의 전투를 승리하고 무공 비급 보상 선택 시 획득", "속성": ["도검+10"], "기술": ["유학 Lv1, 군자의 풍모"], "영향": ["성정&처세&수양→50"], "desc": "유가의 공자가 직접 창안한 검법으로, 기마술 및 궁술과 함께 제자들에게 전수한 검술이다. 이후 공자가 열국을 주유하며 칠국의 검법을 망라하여 끊임없이 개량하고 정진하였다. 공자 사후에도 여러 왕조를 거치며 더욱 정교해졌으며, '천행건, 군자이자강불식'의 괘상에 응하듯 …"}, "시도팔참법": {"cat": "도검", "score": "25", "cond": "-", "src": "공동파에 유학 가지 않고 제2년 5월에 연무장에서 아미파 제자(당교교)를 이기면 획득", "속성": ["체력+8, 도검+5"], "desc": "아미파가 아직 검파였을 때 전해 내려온 고대의 단련법으로, 복잡한 것을 간단하게 만들어 크고 시원스럽게 펼치는 것이 특징이다. 강렬하고 맹렬한 가운데에도 변화무쌍하여 여운을 남는다. 팔로참법은 평범해 보이지만, 사실 심오한 무공을 익히기 위한 것은 아니며 체력을 강화하…"}, "송풍검법": {"cat": "도검", "score": "-", "cond": "-", "src": "?", "기타": ["현재 효과 없음"], "desc": "송풍검법"}, "천사검법": {"cat": "도검", "score": "-", "cond": "-", "src": "?", "기타": ["현재 효과 없음"], "desc": "니교 육도법왕, '판관' 조규의 성명절기. 굿을 하는 듯한 기묘한 초식으로, 음풍이 진동하고 귀기가 가득하다. 검보이지만 부적과 같은 이술의 기록도 있어 매우 기괴하다. 사실 정사를 어찌 겉모습으로 판단할 수 있겠는가, 오직 마음에 달려 있을 뿐! 나는 한 입 정기로 …"}, "점창검보": {"cat": "도검", "score": "50", "cond": "도검＞10", "src": "1. 초반 다른 제자의 도발을 받은 후 뒷산에서 가면을 쓴 대사형을 만나 주사위로 무작위 획득\n2. 엽운주에게 약을 사주고 배 위에서 야담 시 돈을 요구\n3. 사사형이 판매 (제2년 1월 상순 이후, 엽가 남매가 당문에 온 후)", "속성": ["도검+10, 경공+10"], "기술": ["점창쾌검 Lv2", "점파운관"], "desc": "점창파의 검보로, 경쾌하고, 유연하며, 빠르고, 변화무쌍한 노선을 전문으로 한다. 일단 사용하면, 검의 의도가 끊임없이 이어져 흐르는 구름과 흐르는 물처럼 영묘하고 표일하다."}, "동주검보": {"cat": "도검", "score": "50", "cond": "점파운관 Lv1", "src": "제3년 12월, 엽운상 루트에서 무림맹에 대한 대응책을 엽운주에게 자문할 경우 엽운주와 대련 후 획득. 심상이 너무 낮으면 선택지가 뜨지 않는다.", "속성": ["도검 +15, 권장 -6, 암기 -6, 속성: 경공+10"], "기술": ["동주검법"], "desc": "창송검객 엽운주가 반평생 검을 익혀 얻은 모든 것. 풍우산에서 은사와 결별할 때, 비로소 깨달았다. 검이 분뢰처럼 나가 점창의 모든 쾌검을 능가하니, 이는 당문의 검법이다."}, "운상검법": {"cat": "도검", "score": "50", "cond": "학문＞20", "src": "제3년 1월 상순에 엽가 남매의 작별 사건을 통해 획득, 엽운상의 호감도가 5성 이상일 시", "속성": ["도검+8"], "기술": ["점창쾌검 Lv2"], "desc": "점창파 제자 가운데 만 명 중 하나는 특별히 검려에 3일간 들어가 점창검성이 검려에 남긴 세 가지 검의를 참오할 수 있다. 세 가지 검의는 각각 오의가 있으며, 우열을 가리기 어렵다. 하나만 얻어도 강호를 주름잡을 수 있지만, 열에 아홉은 열흘이나 보름을 머물러도 아무…"}, "태백선적": {"cat": "도검", "score": "80", "cond": "-", "src": "서생의 호감도가 4성이상일시 4년차 2월 상순 획득.", "속성": ["도검+20", "경공+15"], "기술": ["태백선적"], "desc": "이백이 중년에 한림원에 봉직하며, 검을 봉하고 은퇴하기 전에 남긴 검법으로, 모두 서른여섯 초식이다. 오직 한 번, 제자 무악 앞에서 시범을 보였는데 그때도 이백은 취기에 몸을 맡긴 상태였다. 얼핏 흥에 따라 대충 칼춤 추듯 보여준 것 같으나 실로 절묘한 붓질마냥 곳곳…"}, "전진천둔검법": {"cat": "도검", "score": "80", "cond": "불학 Lv1, 유학 Lv1, 도학 Lv2 중 하나", "src": "제3년 8월 상순 사사형이 떠날 때 특산물로 신선에게 영단을 구해달라는 부탁을 하고, 제3년 11월 사사형이 돌아온 이후 사사형과 예전에 부탁했던 일에 대해 대화를 하여 2천 전을 지불", "속성": ["내력+15, 도검+10"], "기술": ["삼교합일 Lv5"], "영향": ["수양+5"], "desc": "태고도인 학대통이 화산에 전진 화산파를 창설할 때 가져간 본래의 전진검법이다. 이 책은 왕철이 친필로 쓰고, 단양자 마옥이 일곱 책으로 베껴 사제들에게 기념으로 나누어 주어 스승을 기리도록 했다. 기와 검을 함께 수련해야 하므로 배우기도 어렵고 정통하기도 어려워 매우 심오하다."}, "천도만과살": {"cat": "도검", "score": "25", "cond": "-", "src": "하후란 루트에서 설산에서 제삼향과의 전투 후, 주사위 결과로 그를 살려두기로 한 후, 주사위 결과가 무공 보상으로 나왔을 때 제삼향에게서 획득", "속성": ["도검+10, 권장-5"], "영향": ["도덕-5, 수양-5"], "desc": "극도의 미치광이 같은 이 도법은 아내를 빼앗긴 원한을 품은 삼류 도객이 창안한 것이다. 억울하게 13년간 옥살이를 하는 동안, 마음속으로 적의 무공 노선을 수천 번 상상하고, 머릿속으로 아내를 빼앗은 원수를 수만 번 능지처참했다. 그가 출옥한 지 얼마 되지 않아, 강호…"}, "삼오참요검": {"cat": "도검", "score": "15", "cond": "-", "src": "청성파 루트, 9월 하순 이전에 청성파 수련 3번시 발생하는 이벤트에서 \"엽운상의 협박\" 주사위 선택시", "속성": ["도검+10, 내력+12"], "desc": "동한 시대 도인 장릉이 전수한 청성파의 독문검법으로, 정도의 도학을 융합하였다. 기를 검에 담아 다스리고 검을 통해 도를 구하는 것을 강조하며, 검세가 광명정대하여 요괴를 베고 마귀를 굴복시킨다."}, "팔문쇄금도": {"cat": "도검", "score": "50", "cond": "학문＞35,\n혹은 도학 Lv2", "src": "도덕이 악인 이하일 때, 청성파에 도착하자마자 방을 뒤질 경우 습득", "속성": ["도검+15, 학문+8"], "기술": ["전술 Lv2"], "desc": "청성파 비급으로, 《기문둔갑》에 기록된 팔문의 방위와 별자리, 지형을 참고하여 만든 일인진법이다. 이 진법을 간략히 풀어내어 도법과 융합한 것이 바로 팔문쇄금도이며, 그 오묘함이 끝이 없다."}, "점창봉법": {"cat": "도검", "score": "50", "cond": "도덕<40\n혹은 점창쾌검 Lv1", "src": "청성파 루트. 9월 하순 이전에 청성파 수련 3번시 발생하는 이벤트에서 \"신도룡의 저항\" 주사위 선택시", "속성": ["도검+5"], "기술": ["후안무치 Lv1, 전술 Lv1, 난지여음 Lv1"], "영향": ["도덕-"], "desc": "엽운상이 점창검법을 멋대로 고쳐 만든 봉술이다. 살상력은 거의 없으나 점창검법에서 미흡한 부분을 보완하여 상대가 예상치 못한 변칙을 구사한다. 초식 변화만 놓고 보면 절묘한 점이 있지만, 다소 비열한 면이 있어 정상인이라면 따라 하지 않을 것이다."}, "반고개천파": {"cat": "도검", "score": "50", "cond": "-", "src": "청성파 루트. 9월 중순 수련 이벤트에서 점창봉법을 얻은후, 10월 중순으로 넘어가면 발생하는 이벤트에 \"왼손에 반고부\" 주사위 선택시", "속성": ["도검+6, 체력5"], "영향": ["성정+, 처세+"], "desc": "점강 구현의 소맹주 방진천이 지금까지의 명성을 얻게 한 절기이다.\n본래는 가문 무공으로 철퇴와 쇠못을 함께 사용해야 하나, 우연히 방진천의 손에 들어가, 자신이 고심 끝에 창안한 독자적 무공이라 주장하며 남들이 눈치채지 못하게 원래의 퇴법을 도법으로 바꾸고 못을 쓰는법…"}, "풍도화검": {"cat": "도검", "score": "80", "cond": "내력≥60", "src": "우소매 루트에서 3년 5월차 소사매 결혼식 이후 단하자와 합류하고 대화 이벤트 종료 시점 단하자 호감도 3성 이상일 시 획득", "속성": ["도검+10, 경공+12"], "기술": ["풍도, 화검"], "desc": "도법장군 단하자의 이름을 떨치게 해 준 절기이나, 실은 온전한 하나의 무공이 아니다."}, "염화지법": {"cat": "권장", "score": "80", "cond": "내력＞40, 권장＞40", "src": "서무림맹 결성 실패 루트에서 제자 방에서 사사형과의 대화 중 전에 부탁한 일을 선택, 돈을 지불한 후 잃어버린 숭산파 비급을 획득", "속성": ["권장+15"], "기술": ["절화수 Lv5"], "desc": "천하에 이름난 숭산지법으로, '석가염화, 가섭미소' 라는 고사에서 유래했다. 열반의 오묘한 마음은 말로 표현할 수 없고, 문자로 묘사하기도 어려우며, 형상이 없고 모습이 없어 생각으로 헤아릴 수 없다. 이 무학의 정심오묘한 경지는 지혜의 근본이 없으면 얻을 수 없다."}, "고뇌권": {"cat": "권장", "score": "25", "cond": "-", "src": "공동파 유학을 하지 않고 집을 떠나 객잔에서 머무를 때 용연과의 만남 후 용연이 선물(용연 호감도가 4 미만, 심상이 35 미만이며 외성 제자임을 말함).", "속성": ["권장+5"], "기술": ["고뇌권"], "desc": "숭산사 안의 승려들은 선수와 고행을 하며, 삼불선근을 끊어야 한다. 탐, 진, 치는 세상의 모든 번뇌의 근본이며, 번뇌는 사람으로 하여금 온갖 악업을 저지르게 한다. 해탈을 얻으려면 오온을 알아야 하고, 전도몽상을 멀리해야만 궁극의 열반에 이를 수 있다. 하지만 대도가…"}, "태조장권": {"cat": "권장", "score": "25", "cond": "-", "src": "1. 남궁가 연회 시 대사형의 제안을 선택하지 않고, 이후 스님이 자리를 빼앗는 사건에서 겸손을 선택할 때 획득\n2. 사사형에게서 구매", "속성": ["권장+5, 체력+3"], "기술": ["불학 Lv1"], "desc": "송태조 조광윤에서 유래한 권법으로, 실제 전투에서의 공방을 중시한다. 투로가 엄격히 구분되어 있고 보법이 날렵하다. 몸을 움츠릴 때는 고양이 같고, 몸을 떨칠 때는 호랑이 같으며, 움직임은 유룡(尤龍)과 같고, 동작은 번개와 같다. 비록 태조의 이름을 내걸었지만, 실제…"}, "주구권": {"cat": "권장", "score": "25", "cond": "권장＞10", "src": "1. 공동파 유학 시 철권문에 가입 후 계절 시험에서 3번의 전투를 이긴 후 획득\n2. 공동파 유학 후 사사형과의 호감도가 높고, 강릉 포위전 종료 전 그의 노점에 참여, 번소천과 만난 후 그녀의 개를 치료해 주고 이긴 후 획득 (의술 레벨 필요)", "속성": ["권장+5"], "기술": ["주구권"], "desc": "《도덕경》에 이르길 「천지는 어질지 않아 만물을 짚으로 만든 개처럼 취급한다」주구권에서 말하는 '개'는 진짜 개가 아니라, 세상의 모든 적을 가리킨다. 누구든 똑같이 취급하여, 개 패듯이 두들겨 팬다. 일개 강아지 따위를 두려워할 게 무엇인가? 자신이 이긴다고 믿고 기…"}, "명정현검장": {"cat": "권장", "score": "80", "cond": "학문＞20, 권장＞20, 도검＞15, 황주 필요 (매번 포인트 소비 시 1개 소비)", "src": "반려 용상 루트에서 비둘기를 받은 후 뒷산에서 용연과 대면 후 격파 후 획득", "속성": ["체력+5, 내력+5, 권장+10, 도검+10"], "기술": ["오만"], "desc": "신기한 무공의 한 종류로, 작자의 이름은 이미 실전되었다. 장법이면서도 검법이며, 손에 검은 없으나 마음속에는 검이 있다. 초식이 정묘하지만 살기가 전혀 없어 마치 자신이 즐기기 위한 것 같으니, 춤추듯 펼치면 맑은 달빛 같고 흥취가 넘친다."}, "금강퇴": {"cat": "권장", "score": "50", "cond": "체력≥20, 불학 Lv1", "src": "1. 하산 시 장터에서 복온 법사와의 호감도가 충분하고 이미 나한권보를 익힌 경우 선물로 획득\n2. 사사형이 판매 (제2년 3월 상순 후)", "속성": ["체력+10, 경공+10"], "기술": ["금강퇴 Lv5 (권장에 따라 경공, 방어 상승)"], "기타": ["불학 Lv1"], "desc": "숭산파의 천하에 이름을 떨친 경공 중 하나로, 답장공을 기초로 한다. 수련자는 양다리에 모래주머니를 묶고 번갈아가며 나무말뚝을 백 번 차는 것을 한 품새로 한다. 초보자는 아침, 점심, 저녁으로 하루 세 품새를 차고, 공력이 깊어짐에 따라 하루에 열 품새, 스무 품새를…"}, "매우·힘껏차기": {"cat": "권장", "score": "80", "cond": "형의권 Lv1", "src": "1. 소사매 무술 대회 중 뒷산에서 수련할 때 해무진과 만난 후 대화 후 획득 (하후란에게 사사 받을 필요 있음)\n2. 강릉 포위전에서 관망을 선택하고, 주사위 결과로 개방이 우세하게 나온 후 여관으로 후퇴(전술X.성정 중용 이하), 한담을 선택 후 대사형과 관련된 사건 발생 후 해무진 등장 및 전투 승리 후 획득", "속성": ["권장+10, 경공+6"], "기술": ["차세 Lv2, 풍뢰신각"], "desc": "원래 이름은 '풍뢰신각' 으로, 다리 기술을 잘 쓰기로 유명한 잘생긴 협객 '풍신' 해무진의 성명절기였다. 안타깝게도 아귀도 법왕 유악에게 도전했을 때, '범검' 에게 대중 앞에서 모욕을 당하고 말았다. 해무진은 분노로 인해 급히 공격하다 피를 토하며 패배하여, 어쩔 …"}, "사토응원박": {"cat": "권장", "score": "50", "cond": "형의권 Lv1", "src": "강릉 포위전에서 힘껏차기신공을 먼저 얻은 경우 소사매 결혼 비무대회에서 대체 보상으로 획득", "속성": ["경공+15, 권장+15, 폭발+10"], "기술": ["난지여음, 형의권, 전술 Lv1"], "desc": "전해지는 바에 따르면 아미파의 백원조사가 어느 날 한가로이 산속의 원숭이 친구들을 찾아 놀러 갔다가, 뜻밖에도 평생 잊지 못할 기이한 광경을 목격하게 되었다. 산 원숭이가 작은 흰 토끼를 붙잡고 있었고, 뱀이 원숭이의 몸을 감고 있었으며, 독수리가 하늘에서 내려와 뱀을…"}, "현현여의지": {"cat": "권장", "score": "80", "cond": "-", "src": "공동파 유학을 하지 않고 집을 떠나 객잔에서 머무를 때 용연과의 만남 후 용연이 선물 (용연과의 호감도가 4 이상이며 외성 제자임을 말함)", "속성": ["권장+10"], "기술": ["여의경 Lv3, 용연칠절 Lv2"], "desc": "무림맹주 대협 용연의 일곱 가지 성명절기 중 하나. 현현여의, 묘수공공. 맨손으로 상대의 무기를 받아내고, 상대의 옷주머니를 뒤질 수 있어 어디서나 유리하다. 용연은 젊은 시절 이 기술로 남의 재물을 훔치는 데 적잖이 사용했으나, 깨달음을 얻고 성장하여 무림의 운명을 …"}, "나유타겁지": {"cat": "권장", "score": "80", "cond": "불학 Lv1", "src": "무림 대회에 가는 도중, 복운과 동행할 때 숭산파를 만나 획득 (복운법사 호감도 4성 이상 및 숭산파 호감도 1 이상 필요)", "속성": ["권장+10, 내력+5, 체력+5"], "desc": "고대의 지보(指譜)로, 범문(梵文)으로 쓰여 있으며, 장경각 아래 깊이 숨겨져 있었다. 지진이 아니었다면 아마도 영원히 세상에 드러나지 않았을 것이다. 나유타(那由他)는 불교의 수 개념으로, ‘셀 수 없이 많다’는 의미이다. 겁(劫)은 천축(天竺)의 시간 통칭으로, 성…"}, "뇌신각": {"cat": "권장", "score": "80", "cond": "형의권 Lv1", "src": "복온의 호감도가 2성 미만이며 대사형과 동행하지 않아 당삼을 같이 하산시킨 이후 아미파로 동삼과 당교교를 파견한 뒤 4년 1월차 중순에 당삼과 강제로 대결할 때 선택지 결과에 따라 습득", "속성": ["권장+15, 경공+10"], "기술": ["형의권, 신뢰"], "desc": "아미파 퇴법 중 최고로, 하늘로 솟구치며 구름 속을 오묘하게 누비는데, 들이쉬고 내쉬는 것이 일정치 않아 소리 없다가도 한 번 울리면 사람을 놀라게 한다. 움직임은 마치 구천의 신뢰가 구름을 뚫고 내리치는 듯, 뇌공이 하늘의 천벌을 내리는 듯 위력이 엄청나다. 이 각법…"}, "사형권": {"cat": "권장", "score": "25", "cond": "-", "src": "1. 사사형이 판매 (제2년 3월 상순 후)\n2. 하산 시 장터에서 이부귀와의 호감도가 충분할 때 선물로 획득", "속성": ["권장+5"], "기술": ["형의권 Lv1"], "desc": "개방(丐幇)은 뱀을 잘 다루는데, 개방의 사형권은 단순히 뱀의 형상만 모방하는 것이 아니라 실제로 아끼는 뱀과 함께 싸우는 것이다. 주먹을 내지르고 발길을 펼 때에도 반드시 뱀과 호흡을 맞추어 한 몸과 같이 움직인다. 뱀과 같이 물어뜯거나, 몸을 휘감아 잡아채는 기예 …"}, "소요유퇴법": {"cat": "권장", "score": "50", "cond": "학문＞10", "src": "1. 남자 제자 방에서 대사형과의 첫 만남 시, 주사위 결과가 소사매를 괴롭히는 것으로 나왔을 때, 그리고 후속 선택에서 \"나도 경공을 잘 배우고 싶다\"고 선택\n2. 사사형이 판매 (제2년 1월 상순 후)", "속성": ["체력+5, 경공+10, 학문+3"], "기술": ["질여풍"], "영향": ["수양+3"], "desc": "전진파의 경공 겸 퇴법인 소요유는 장자의 책에서 유래했으며, 또한 고금으로 타는 곡이기도 하다. 전진파 제자들은 매일 수련할 때 전공 사부가 연주하는 곡을 들으며 수련한다. 곤이 붕으로 변하고, 날개가 구름처럼 드리워지며, 천지를 옮기고, 푸른 하늘에 닿으며, 만 리를…"}, "아마당장권": {"cat": "권장", "score": "25", "cond": "-", "src": "1. 남궁가 연회 전의 사건에서 신유와의 만남, 사건을 완료 후 획득\n2. 하산 시 장터에서 이부귀와의 호감도가 충분할 때 선물로 획득\n3. 사사형이 판매 (제1년 4월 상순 후)", "속성": ["권장+5"], "desc": "아마(阿魔) 두 글자가 대체 무슨 뜻인지는 아무도 모른다. 심지어 개방 전공장로나 경양독서재의 그 걸어 다니는 책 보따리들조차 모른다. 다만 「당장(塘墻)」의 의미에 대해서는 무언가를 벽에 문질러 바른다는 뜻으로 해석된다. 바꿔 말하면 이 권법은 극도로 좁은 공간일수록…"}, "나한권보": {"cat": "권장", "score": "25", "cond": "-", "src": "1. 하산 시 장터에서 북온법사와의 호감도가 충분할 때 선물로 획득\n2. 사사형이 판매 (제1년 4월 상순 후)", "속성": ["권장+6"], "기술": ["불학 Lv1"], "desc": "숭산사에서 도난당한 권경은 숭산 무공의 근본으로, 배우기는 쉬우나 정통하기는 어렵다. 민간에 유포된 나한권보는 수백 년 동안 여러 가지 권법으로 파생되어 각각 특색을 지니고 있어 책마다 조금씩 다르다. 당신은 이 권보가 원본인지 아닌지 모르지만, 이 권보를 주웠으니 불…"}, "비천각": {"cat": "권장", "score": "50", "cond": "-", "src": "1. 공동파 유학 시 현공문 또는 비천문에 가입 후 수여받음\n2. 공동파 유학 시 비천문에 가입, 공동파 계절 시험에서 1번의 전투를 이긴 후 획득 (우소매와의 호감도가 낮을 때)\n3. 사사형이 판매 (제2년 10월 중순 후)", "속성": ["경공+10, 권장+5"], "desc": "공동파·비천문의 비급. 선대 장파인이 《선학미종권》을 간략화하여 제자들에게 전수하기 위한 입문용 버전이다. 미종과 권로를 생략하고, 단지 하단 경공 단련만을 다루어 이해하기 쉽다."}, "선학미종권": {"cat": "권장", "score": "50", "cond": "-", "src": "1. 공동파 유학 시 비천문에 가입 후 계절 시험에서 2회/3회 승리 보상 (우소매와의 호감도 높음/낮음 필요)\n2. 소사매 무술 대회에서 금오상인을 이기고 그를 풀어줄 때 획득\n(공동파 유학-비천문 가입 필요)", "속성": ["경공+7, 권장+7, 폭발+3"], "기술": ["형의권 Lv1, 선학미종보"], "desc": "공동파·비천문의 전세무학. 신법이 경쾌하고, 권법이 빠르며 보법이 유연하여 가장 민첩하고 변화무쌍하다. 때로는 한가롭게 거닐다가도, 때로는 날개를 펴고 급습하듯 공격하여 상대방이 예측할 수 없고 방어하기 어렵다. 다만 이 권법은 지나치게 복잡하여, 총 36로, 72변,…"}, "필사본・선학미종권": {"cat": "권장", "score": "50", "cond": "-", "src": "학애 이벤트로 습득", "속성": ["경공+7, 권장+7, 폭발+3"], "기술": ["형의권 Lv1, 선학미종보"], "desc": ""}, "무영조": {"cat": "권장", "score": "50", "cond": "-", "src": "1. 공동파 유학시 현공문 또는 탈백문에 가입 후 수여받음\n2. 사사형이 판매 (제2년 10월 중순 후)", "속성": ["경공+10"], "기술": ["무영조"], "영향": ["도덕-10"], "desc": "한때 명성을 떨쳤던 괴도 철면인이 독창한 조공. 정도를 따르지 않고 검이 편향되어, 어둠에 잠복하여 그림자로 변하고, 밤에 숨어들어 치명적인 일격을 가한다. 철면인은 방태사의 명을 받아 포증을 암살하려 했으나, 그의 철면무사한 기개에 감동하여 사사로운 이유로 청천을 해…"}, "철비신권": {"cat": "권장", "score": "50", "cond": "-", "src": "1. 공동파에서 현공문에 가입 후 수여받음\n2. 사사형이 판매 (제2년 10월 중순 후)", "속성": ["권장+10"], "기술": ["철비비권"], "desc": "전해지는 바에 따르면 함공도 오의 중 서열 셋째 ‘천산서 서경’이 능숙하게 다루던 무공이다. 서경은 대장장이 출신으로, 힘이 무궁무진하고 땅을 파는 이술이 있어 천산서라 불렸으며, 오서가 개봉부에 귀순하여 포증을 보좌했다. 가우 7년, 포공이 병으로 세상을 떠나고 이듬…"}, "백원통비권": {"cat": "권장", "score": "25", "cond": "-", "src": "1. 공동파 유학 중 제2년 4월 상순의 도난 사건에서 방어 성공 후 첫 격파, 두 번째 전투에서 충분한 시간 동안 버티고, 이후 세 번째 격파 후 동급 보상을 선택\n2. 사사형이 판매(제2년 10월 중순 후)", "속성": ["권장+5, 경공+3"], "기술": ["형의권 Lv1"], "desc": "아미파 백원조사의 성명절기로, 엄격히 말하자면 일종의 후권(원숭이권법)이지만, 민간에 전해지는 후권과는 전혀 다르다. 힘은 등에서 시작하여 어깨를 거쳐 팔꿈치를 지나 손가락까지 전달되니, 이를 통비라 한다."}, "탈백유령조": {"cat": "권장", "score": "50", "cond": "경공＞30", "src": "1. 하후란 루트에서 하후란과 설산을 갈 때 획득\n2. 하후란 루트에서 소사매 결혼 비무대회에서 금오상인과의 패싸움 전투에서 패배 후, 하후란과 함께 공동파로 갈 때 획득", "속성": ["경공+10"], "기술": ["탈백유령조"], "영향": ["음양-10"], "desc": "강호제일미인 탈백유란의 성명절기. 탈백문의 암습 기술과 설산파의 내공을 융합하여, 귀신같은 몸놀림으로 사람의 혼백을 빼앗을 수 있다. 쇄심, 식골, 소혼, 탈백 네 가지 수법으로, 한 수법이 한 수법보다 더 독하고 잔인하여, 이를 익히면 천도를 해칠까 두렵다."}, "설산비홍조": {"cat": "권장", "score": "80", "cond": "경공＞50", "src": "하후란 루트에서 하후란과 설산을 갈 때 획득 (공동파 계절 시험에서 서생에게 패배할 시 탈백유령조 대신 획득)", "속성": ["경공+15, 폭발+6"], "기술": ["설산비홍조"], "desc": "당신의 은사 하후란이 탈백, 설산 두 가문의 정수를 모아 불필요한 것을 제거하고 정수만을 남긴 뒤, 다시 공학기공을 융합하여 마침내 창제해낸 신기. 살상에 있지 않고, 오로지 고수를 상대하기 위한 무공으로, 천하에서 가장 뛰어난 경공이라도 잡아낼 수 있다. 발력이 마치…"}, "등운답·망월": {"cat": "권장", "score": "25", "cond": "-", "src": "하후란 루트에서 하후란이 자리를 비우는 사건에서 획득", "속성": ["경공+3, 권장+3"], "desc": "당문의 대사형이 파렴치한 행실 중에 창안한 무공으로, 등운제속집에 수록되어 있다. 미인을 만나기 위해 구름을 타고 누대에 오를 수 있는데, 그중 답월식은 이 경공에서 파생된 공격 기술이다. ‘월’은 광휘를 뜻하며, 자신에게 가해지는 모든 병인을 암시한다. 따라서 답월식…"}, "적각신통": {"cat": "권장", "score": "-", "cond": "-", "src": "?", "기타": ["현재 효과 없음"], "desc": "탈백문의 《진혼공》, 철권문의 《상권》, 현공문의 《철비파공》과 함께 《남악진경》에서 나온 비천문의 실전된 신통. 비천각, 선학미종보의 원형이다. 이 신통을 완성한 자는 발가락 하나로 땅 위에 바로 서서 무릎을 굽힐 필요도 없이 단지 내력만으로 질풍처럼 빠르게 활강할 …"}, "팔선지": {"cat": "권장", "score": "50", "cond": "의술 Lv3", "src": "2년차 9월, 청성파 루트에서 당방에게서 획득. 의술 Lv4 필요.", "속성": ["권장+5"], "기술": ["의술 Lv1"], "영향": ["영단+"], "desc": "당문 여헙 당분이 청성의 《팔선검법》에 담긴 오행학설을 바탕으로, 오독술을 대신하여 창안한 독문 무공이다. 초식만 놓고 보면 기껏해야 이류에 불과하지만, 당문의 의술과 독술이 함께 담겨 있어 매우 난해하고 읽기 어렵다. 설사 읽었다 하더라도 큰 성취를 이루기는 쉽지 않다."}, "청봉삼십육로": {"cat": "권장", "score": "50", "cond": "심상≥50", "src": "청성파 유학때 상청궁에서 한가지 업무를 6번이상 수행시 추박 이벤트로 습득", "속성": ["경공+8"], "기술": ["도학 Lv1"], "영향": ["수양+"], "desc": "청성은 천하의 그윽한 곳으로, 산의 음양에 삼십육 봉우리가 있고, 설령을 등지고 있으며, 수목이 울창하여 사계절 내내 푸르다.\n 전해지는 이야기에 따르면, 당나라때 한 부유한 상인이 죽음을 두려워하여 신선을 찾았는데, 산 아래에서 동자에게 물으니, 동자가 답하길, '숲…"}, "상비절매수": {"cat": "권장", "score": "80", "cond": "처세＜60", "src": "공동파 유학 중 2년 4월경 이벤트로 욱죽의 고향을 방문했을 때 상인에게 3000문에 구매", "속성": ["권장 +10, 암기 +7, 체력 +7"], "기술": ["점혈 Lv3, 절화수 Lv2"], "desc": "자태가 우아하여 마치 화폭 속 미인이 화폭 밖으로 걸어 나온 듯하고, 표정 하나하나가 사람의 혼을 빼놓는다. 얼핏 보면 유약하고 힘이 없어 보이지만, 사실 일거수일투족에 정묘한 후수를 품고 있어, 상냥하게 웃고 떠드는 사이에 타인의 혈도를 제압한다. 빠르지도, 매섭지도…"}, "금종조": {"cat": "내공", "score": "50", "cond": "불학 Lv1", "src": "1. 초반 다른 제자의 도발을 받은 후 뒷산에서 복면인을 만나 주사위로 무작위 획득\n2. 사사형이 판매 (제2년 10월 중순 후)", "속성": ["내력+5, 체력+5"], "기술": ["금종조 Lv5, 철포삼 Lv5, 불괴금신 Lv1, 불학 Lv1"], "desc": "숭산파의 고명한 경기공으로, 숭산사 십팔동인의 가장 뛰어난 기예다. 금종조는 내외를 겸하여 수련하며, 외부로는 근골을 강하게 하고 내부로는 장부를 단단히 하여, 공력이 완성된 사람은 몸이 동철과 같아져 주먹이나 발길질을 맞아도 아프지도 가렵지도 않다."}, "귀식공": {"cat": "내공", "score": "25", "cond": "-", "src": "사사형이 판매 (제1년 4월 상순 후)", "속성": ["내력+5, 방어+10, 체력-5"], "영향": ["음양-5"], "desc": "고전적인 강호의 음험한 술책으로, 많은 소인배들이 사용하곤 한다. 적이 너무 강해 대적할 수 없을 때, 적절한 시기를 노려 스스로 내공을 운용해 체내 경맥을 봉쇄하여 기혈을 응체시키고 맥박을 일시적으로 멈추게 하여 마치 죽은 것처럼 보이게 한다. 적이 떠난 후, 미리 …"}, "연화락": {"cat": "내공", "score": "25", "cond": "-", "src": "이부귀의 호감도가 높을 때 하산 시 시장에서 그의 뱀 공연을 2번 구경하면 획득", "속성": ["내력+5, 학문-5"], "desc": "개방 사람들이 모두 부르는 방가 연화락은 사실 생존 기술을 다루는 내공 구결의 일부이다. 매일 밤 일을 마친 후, 연배가 높은 거지들이 어린 거지들을 이끌고 함께 노래를 부르는데, 노래를 부르면서 젓가락으로 그릇을 두드려 박자를 맞추고, 노래에 맞춰 호흡을 조절하여 자…"}, "전진검법": {"cat": "내공", "score": "52", "cond": "-", "src": "1. 사사형이 판매 (제2년 3월 상순 후)\n2. 초반 용상 사건에서 닭을 굽고, 불륜 부부를 도와 전진 제자를 물리친 후 획득\n3. 공동파 유학을 가지 않으면 제2년 3월 중순 사사형이 선물로 증정 (사사형과의 호감도 필요)\n4. 당문 부채가 -9000에 도달한 후 발생하는 상관형 방문 사건에서 사사형의 선물 주사위 결과로 획득", "속성": ["체력+10, 내력+5"], "기술": ["전진체조 Lv5, 도학 Lv2"], "desc": "전진교가 교의를 널리 알리고 백성을 깨우치기 위해 의도적으로 외부에 전한 기를 보양하는 내공. 검결을 삭감하고 양명지도를 섞은 후 알기 쉬운 구어로 다시 편역하여, 이해하기 쉽고 도학을 엿볼 수 있으며 수명을 연장할 수 있게 했다. 세상 사람들이 한 권씩 가지고 있고 …"}, "열화선": {"cat": "내공", "score": "50", "cond": "-", "src": "공동파 유학 시 비천문에 가입 후, 계절 시험에서 1번/2번의 전투를 승리한 후 획득 (우소매와의 호감도에 따라 다름)", "속성": ["체력+7, 내력+10"], "기술": ["열화선"], "영향": ["음양+10"], "desc": "서역 밀종에서 전해진 신비한 선공으로, 수련 방법이 중원 무술과 완전히 다르다. 자세가 기괴할 뿐만 아니라 용어도 매우 난해하며, 마지막 두 장은 앞뒤가 맞지 않아 읽기 어렵다. 이 선공을 수련하려면 몸소 실천해야 하는데, 숯불을 피우고 그 위에 날카로운 자갈을 깔아 …"}, "양가연병조": {"cat": "내공", "score": "25", "cond": "-", "src": "1. 강릉 포위전 중, 밤에 우연히 남궁천을 만나 연습 대결을 한 후, 두 명의 복면인을 만나 따라가기를 선택, 왕이장이 정체를 드러냈을 때 기절하지 않고, 다음 날 대사형과의 대화에서 동행을 선택 한 후 깨어나면 대사형이 남긴 이 책을 발견\n2. 공동파 유학 후, 다른 문파 제자들이 방문해 조롱하는 사건이 발생할 때, 송병을 물리치고 승리한 후 획득\n3. 사사형이 판매 (제3년 4월 상순 후)\n4. 강릉 포위전 밤 남궁천과 만나고 괴한에게 습격 당한 뒤 쫒아간다를 선택 후 대사형의 자리를 자리를 비우는 이벤트에 따라간다를 선택 시 획득", "속성": ["체력+5"], "기술": ["침략여화, 전술 Lv1"], "desc": "북송 양씨 가문의 충렬 연병체조. 체조라고 불리지만, 전장에서의 생존율을 확실히 높이기 위해 이 체조의 단련 강도는 조정 정규군을 훨씬 뛰어넘을 뿐만 아니라 무림의 소문파 공법보다도 더 엄격하다. 곤조, 일백팔진조, 동추십팔타를 섞어 만든 이 체조는 무림 고수라 해도 …"}, "용음공": {"cat": "내공", "score": "50", "cond": "도학 Lv1", "src": "1. 초반 용상 사건에서 닭을 굽지 않고, 불륜 부부를 도와 전진 제자를 물리친 후 획득\n2. 사사형이 판매 (공동파에 유학을 가지 않은 제2년 3월 상순 후)\n3. 사사형이 판매(공동파 유학 도중 거리 구경시 낮은 확률로 사사형을 만난 경우)", "속성": ["내력+10"], "기술": ["용음공"], "desc": "도문의 창룡음은 구소를 나는 용 울음소리의 비유로, 득도한 사람이 승천하며 내는 맑은 휘파람 소리가 마치 용이 울부짖으며 하늘을 가르는 것처럼 맑고 청아함을 형용한 것이다. 이 무공은 단전의 내기를 밖으로 발산해야 하며, 상대와 대적할 때 공력을 발휘하여 휘파람을 불면…"}, "혼원동자기": {"cat": "내공", "score": "50", "cond": "자연 Lv1", "src": "공동파 유학을 하지 않고 집을 떠나 객잔에서 머무를 때 용연과의 만남 후 용연이 선물(용연과의 호감도가 4 미만이며 심상이 35 이상이고 성정이 용감 이하일 때 외성 제자임을 말함)", "속성": ["체력+5, 내력+10"], "기술": ["귀원"], "desc": "효과가 강력하고 널리 알려졌음에도 불구하고, 아무도 수련하려 하지 않는 기공이다. 이는 이 공법이 동자공이기 때문인데, 매우 안타까운 일이다. 일단 혼인하면 고생해서 연마한 공력이 흩어진다고 하여, 누구도 외롭게 늙고 싶어 하지 않기에 이 무공을 수련하려는 사람이 없다…"}, "무산동부구보도": {"cat": "내공", "score": "50", "cond": "-", "src": "1. 강릉 포위전 중, 밤에 권법 연마시 남궁심을 만날 때 획득\n2. 사사형이 판매 (제3년 4월 상순 후)", "속성": ["체력+5, 내력+10, 방어+10"], "영향": ["음양=50"], "desc": "무산과 장강 유역이 만나는 종유동에 숨겨져 있고, 벽에 그려진 신비한 무공이다. 그 유래를 알 수 없고, 몇 왕조를 거쳤는지도 모른다. 9장의 연환도로 수련법을 보여주며, 정사와 사도를 아우르는 듯하다. 결코 평범한 수련법이 아니지만, 간결하면서도 함축적이어서 귀머거리…"}, "철비파공": {"cat": "내공", "score": "80", "cond": "-", "src": "공동파 유학 후 강릉 포위전 중 왕방주가 도전할 때, 주사위 결과로 불길한자 선택 후 위국이 등장하고, 이후 조활이 등장하여 사건을 처리하면 획득 (심계가 위국이고 내력이 40 이상)", "속성": ["체력+6, 내력+15"], "기술": ["철비파공 Lv3"], "desc": "수련자는 외다리로 서서 다리로 비파를 받치는데, 이는 비천문의 ‘학장’ 경공이다. 철금현을 움직이려면 먼저 탈백문의 ‘상도파죽지’를 수련해야 한다. 다음으로 음향을 울리려면 현공문의 내력을 운용하여 공진시켜야 한다. 적을 물리칠 때는 더욱이 비파를 들어 무기로 삼아 철…"}, "분심화인": {"cat": "내공", "score": "50", "cond": "-", "src": "1. 공동파 유학 시 비천문에 가입 후, 계절 시험에서 모든 전투를 승리한 후 획득 (우소매와의 호감도가 30 이상 필요)\n2. 소사매 무술 대회에서 금오상인을 이기고 그를 풀어줄 때 획득", "속성": ["내력+15"], "기술": ["분심화인 Lv3"], "desc": "비천문과 탈백문이 공동파의 으뜸 자리를 놓고 다투던 끝에, 빨리 무공을 완성시키기 위해 화갈의 맹독을 써서 내력을 촉진하고 강제로 한계를 돌파하는 극단적인 내공법을 창시했다. 분심화인을 펼치면 잠시 동안 심장 박동이 빨라지며 기혈 순환이 크게 촉진되어, 자신의 수명을 …"}, "설산심법": {"cat": "내공", "score": "50", "cond": "-", "src": "하후란 루트에서 아래 조건을 모두 만족시 획득\n1. 탈백삼림에서 수련을 대실패해 하후란을 쳐다보는 선택지로 호감도 2회 이상 감소\n2. 하후란이 왜 자꾸 자기를 쳐다보냐는 질문에 당신이 아름다워서라고 답변\n3. 내력이 20 미만시 납치 사건을 발생시키지 않고 모기 잡기 사건으로 진입 후 획득", "속성": ["체력+10, 내력+10"], "영향": ["음양-5"], "desc": "현재는 존재하지 않는 설산파의 심법으로, 수련 방법이 매우 특수하다. 충분한 진기를 흡수한 후, 알몸으로 머리를 아래로 하고 발을 위로 한 채 눈 속에 꽂아 넣되, 발바닥만 밖으로 드러내야 한다. 그런 다음 옆에 있는 사람이 쑥뜸으로 발바닥의 용천혈을 자극하면, 수련자…"}, "현촉심경": {"cat": "내공", "score": "50", "cond": "-", "src": "우소매 루트에서 화중선에게 금향궁을 안내받은 이후, 화중선에게 도전하기를 선택하고 우소매를 보내거나 조활이 화중선에게 승리한 후 획득", "속성": ["내력+10"], "영향": ["성정&처세&도덕&수양=50"], "desc": "금향궁주가 심혈을 다해 남궁심법으로부터 변화, 발전시켜 창시한 심법으로, 사람들의 마음을 평온하게 가라앉히고 깊은 슬픔으로 인해 몸을 상하지 않도록 돕는 데 쓰인다. 현촉(玄烛)이란 본디 달을 뜻하는 별칭이므로 이 심법은 망월심경(望月心经)이라 부르기도 한다. 사람에게…"}, "남궁심법": {"cat": "내공", "score": "50", "cond": "-", "src": "1. 강릉 포위전 중, 배회하다를 선택, 남궁원과 윤지평의 바둑 사건에서 돈을 요구하지 않는다를 선택, 이후 남궁원과의 싸움에서 패배 혹은 승리시 획득\n2. 사사형이 판매 (제2년 10월 중순 후)", "속성": ["체력+10, 내력+10"], "기술": ["부동여산, 남궁호심결 Lv3"], "영향": ["수양+10"], "desc": "남궁가에 대대손손 전해지는 가학심법으로 모든 이가 한 권씩 가지고 있으며 구결이 대담하게 책의 내지에 필사되어 있다. 도가 사상을 융합하여, 만변유정, 신이기정, 의수현관, 항복사기, 허회약곡, 심신청명의 경지를 담고 있다. 수심을 근본으로 삼고, 이후 호신, 보가, …"}, "용연칠절": {"cat": "내공", "score": "80", "cond": "내력＞30", "src": "용상 루트에서 용연이 등장했을 때 대결 후 획득 (용연과의 호감도 8 이상 필요)", "속성": ["내력+15"], "기술": ["용연칠절 Lv5"], "desc": "전설로 남은 전대 무림맹주 용연이 천하를 제패하게 된 칠대 절기다. 사실 이 칠절은 하나의 완결된 무공이 아니라, 용연이 인생을 걸쳐 사용했던 일곱 가지 절학을 모은 것이다. 도검의 초식은 참락성진강(斩落星辰纲), 권장은 할산장(割山掌), 퇴법은 사일퇴(射日腿), 창봉…"}, "축랑결": {"cat": "내공", "score": "50", "cond": "-", "src": "제1년 10월 상순 하산 시 복운과 허대경 사건을 겪을 때, 주사위 결과로 겁쟁이를 선택하고, 격파한 후 허대경에게 구입 또는 요구", "속성": ["내력+10"], "기술": ["축랑결 Lv1"], "영향": ["성정+10"], "desc": "무림 삼대 세가 중 상관 일족에게 전해져 내려온 특수한 심법으로, 번랑도법의 정수를 품고 있다. 세차게 흐르는 격류를 빌려 도를 연마해야 하며, 성난 파도 속에서도 흔들리지 않고 우뚝 설 수 있고 칼을 휘둘러 파도를 베는 경지에 이르도록 연마한다. 초식은 바다의 푸른 …"}, "무위단법": {"cat": "내공", "score": "80", "cond": "수양≥40\n혹은 도학 Lv1", "src": "청성파 유학에 갔을시 신도룡을 통해 자동 획득", "속성": ["내력+16"], "기술": ["연신환허 Lv1, 연정화기 Lv5"], "desc": "법으로 무위를 지키고 비움을 통해 허에 이르는 것을 주장한다. 마음이 청정하고 무위한 것이 곧 유위이며, 무념무상이야말로 대성의 경지이다. 어떠한 의상이나 상념도 품지 않아야 하며, 그러면 도가 저절로 생겨나리."}, "고영신공·상권": {"cat": "내공", "score": "50", "cond": "내력≥20, 음양<40(2단계),\n내력≥30, 음양≥60(5단계),\n내력≥40, 음양≥40, 음양<60(8단계)", "src": "청성파 유학 중, 단지수에게 묻는 선택지에서 그 편지 > 흑막 순으로 선택", "속성": ["내력+12, 체력+12"], "기술": ["고영신공"], "desc": "고영신공·상권"}, "음양탈": {"cat": "내공", "score": "80", "cond": "-", "src": "청성파 루트, 9월 하순 이전에 청성파 수련 3번시 발생하는 이벤트에서 \"엽운상의 협박\" 주사위 선택 후, 신도룡 호감도가 2성 이상인 조건에서 11월 하순 복귀시점 지옥도와 싸우는 청성제자를 돕는 선택", "속성": ["내력+8, 권장+8"], "기술": ["음양탈"], "영향": ["매 홀수 등급마다 음양이 50보다 작으면 +5, 크면 -5"], "desc": "청성파의 신묘한 무공으로, 태극의 이치를 융합하여 기운을 뼛속에 갈무리하고 내면의 정신을 굳건히 한다. 손바닥 위에서 만물을 조화롭게 하며, 한 번 거두고 한 번 펼치며, 음과 양, 정과 동을 오간다. 상대의 힘에 음이든 양이든 모두 받아들여 흡수하여, 마치 진흙소가 …"}, "호소공": {"cat": "내공", "score": "50", "cond": "도학 Lv1", "src": "청성파 루트, 9월 하순 이전에 청성파 수련 3번시 발생하는 이벤트에서 삼오참요검을 얻은후, 청성파 수련장에서 완전히 익힐시", "속성": ["내력+10"], "기술": ["호소공, 도학 Lv1"], "desc": "도문의 호소공은 사나운 호랑이가 포효하는 것에 비유하여, 도를 닦는 사람이 용맹정진하는 모습이 마치 사나운 호랑이처럼 위맹하여 뭇 사악한 것들을 물리치는 것을 형용한 것이다.\n 이 공은 단전의 내기를 밖으로 발산해야 하며, 사람과 싸울 때 공을 발하여 포효하면 그 소리…"}, "필사본・전진검법": {"cat": "내공", "score": "50", "cond": "없음", "src": "사사형의 구슬치기 3등상 경품으로 습득", "속성": ["내력 +5, 체력 +10"], "기술": ["도학 Lv2, 전진체조 Lv5"], "영향": ["수양 +"], "desc": "누군가 손수 베껴 쓴 전진검법. 내용은 전진 건강 체조와 조금도 다르지 않으나, 필체만은 유난히 곱고 단아하여 종이 위에 구름과 안개가 내려앉은 듯하다."}, "당문암기총강": {"cat": "암기", "score": "50", "cond": "학문≥10 (5단계)", "src": "처음부터 소지", "속성": ["경공+7, 암기+5"], "기술": ["추가 암기, 사상전 Lv1"], "desc": "당문 제자들이 한 사람당 한 권씩 가지고 있는 무공 비급으로, 《독경》과 함께 두 가지 보물로 여겨진다. 스승의 심결과 운기 수법 전수 없이, 독학만으로는 진전을 보기 매우 어렵다. 첫 장인 《망형론》은 이미 줄줄 외울 정도로 읽었다."}, "척석문천": {"cat": "암기", "score": "25", "cond": "-", "src": "주방에서 대사형에게 놀라는 사건 후 획득", "속성": ["체력+5, 암기+3"], "desc": "비석방 진방비급으로, 방주가 젊었을 때 고인에게 전수받은 독문 암기 수법이다. 전해지는 바에 따르면, 정교한 경지에 이르면 잔잔한 수면 위에서 비석으로 물수제비를 쳐 여든여덟 번 튀길 수 있다고 한다."}, "오독비록": {"cat": "암기", "score": "50", "cond": "학문≥10 (5단계)", "src": "1. 초반 다른 제자의 도발을 받은 후 뒷산에서 가면을 쓴 대사형을 만나 주사위로 무작위 획득\n2. 사사형이 3년차 4월 중순 이후 판매", "속성": ["암기+5, 내력+5"], "기술": ["의술 Lv1, 독공"], "desc": "묘강 오독교의 독 사용법은 당문의 독경과 각자의 장점이 있어 우열을 가리기 어렵고, 약리 또한 서로 다르다. 타산지석으로 삼아 자신의 잘못을 고칠 수 있다."}, "사평창보": {"cat": "기타", "score": "-", "cond": "-", "src": "?", "기타": ["현재 효과 없음"], "desc": "사평창보"}, "역전혈서": {"cat": "기타", "score": "80", "cond": "-", "src": "1. 초반 다른 제자의 도발을 받은 후 뒷산에서 가면을 쓴 대사형을 만나 주사위로 무작위 획득\n2. 사사형이 판매 (제3년 4월 상순 후)", "속성": ["구력+10, 도검+5, 권장+5, 경공+5, 체력+5, 학문+10"], "기술": ["난지여음, 전술 Lv1"], "desc": "수라도 법왕이 종군 생활 중에 적은 수필식 수기로, 그 내용은 무공이라기보다는 전장에서 보고 들은 기록이라고 할 수 있다."}, "팔황탈로도": {"cat": "기타", "score": "25", "cond": "-", "src": "사사형이 판매 (제1년 4월 상순 후)", "속성": ["경공+15"], "영향": ["성정&수양&도덕-5"], "desc": "개방 사람들의 관례적인 도주 기술로, 인원이 많을 때 사용하면 매우 장관을 이룬다. 한꺼번에 흩어져 사방팔방으로 도망치는데, 마치 마음이 통한 듯 동쪽을 가리키고 서쪽으로 달아나 적이 일망타진하기 어렵게 만들어, 결국 그물을 빠져나간 물고기가 집에 돌아가 소식을 전할 …"}, "논어": {"cat": "기타", "score": "50", "cond": "학문 10+", "src": "처음부터 소지", "속성": ["구력+10, 학문+10"], "기술": ["유학 Lv2"], "영향": ["성정-10, 처세-10"], "desc": "춘추 시대 사상가 공자의 언론을 모아 편찬한 것으로, 유가의 가장 중요한 경전 중 하나이다. 이는 삼사형이 서당 선생님으로 있을 때, 글을 모르는 학동들을 가르치기 위해 편집한 간단한 백화본이다."}, "손자병법": {"cat": "기타", "score": "80", "cond": "학문＞20(1단계)\n학문＞30(2단계)\n학문＞50(4단계)\n학문＞80(7단계)", "src": "사사형이 판매 (제1년 4월 상순 후)", "속성": ["학문+18"], "기술": ["전술 Lv5, 사상전 Lv1"], "영향": ["성정-5"], "desc": "춘추 시대 병성 손무가 저술한 것으로, 중원에서 가장 오래된 병서이며 병가들이 경전으로 받들고 있다. 총 13편으로 군사를 논하고 전쟁 경험을 총결하였으며, 후세의 군사 전략에 매우 깊고 광범위한 영향을 미쳤다."}, "십팔종기병단법잡기": {"cat": "기타", "score": "25", "cond": "-", "src": "공동파에 유학하여 철권문에 가입 시 획득", "속성": ["체력+10"], "영향": ["수양-5, 처세+5"], "기타": ["단조 포인트 획득"], "desc": "공동철권문 당대 장문 뇌겸이 쓴 잡기. 그는 자신의 자질이 우둔함을 알고 있었고, 선대의 교묘한 기예가 사라질까 두려워했다. 비록 새로운 국면을 열 능력은 없었지만, 거대한 원대한 뜻을 품고 온갖 기이한 병기의 주조법을 이 책에 정리하였다. 이는 범인을 위해 쓴 책이다."}, "강호귀역록": {"cat": "기타", "score": "25", "cond": "-", "src": "1. 하산 시 행상에서 2번 대실패할 경우 사사형에게서 획득\n2. 사사형이 판매 (제1년 4월 상순 후)", "속성": ["기술: 석회분"], "영향": ["도덕-5, 처세+5, 성정-5"], "desc": "세상을 깨우치는 여러 강호의 기술이 기록된 책으로, 저자의 본래 의도는 무고한 백성들에게 속지 말라고 경고하는 것이었다. 사람의 마음은 헤아리기 어려우니 남을 해치려는 마음은 가져서는 안 되지만, 경계하는 마음 또한 없어서는 안 된다는 것을 알아야 한다. 그러나 이 책…"}, "강호귀역록·속": {"cat": "기타", "score": "25", "cond": "-", "src": "1. 당문을 떠난 후 용연과 만난 뒤 용상이 바보라고 말할 경우 획득\n2. 사사형이 판매 (제2년 10월 중순 후)", "기술": ["핵조정 Lv1"], "영향": ["성정-10, 심상-10"], "desc": "강호귀역록은 이름을 밝히지 않은 피해자가 입으로 붓을 물고 쓴 진정록이다. 책에는 그가 어떻게 천진무구하고 사지 건강한 아이에서, 사기를 당해 가정이 파탄 나고 타향을 떠돌게 되었으며, 자력으로 살아가려 했으나 도둑질 누명을 쓰고 감옥에 갇혀 양팔이 잘리게 되었는지를 …"}, "전신어록": {"cat": "기타", "score": "50", "cond": "유학 Lv2", "src": "사사형이 판매 (제1년 4월 상순 후)", "속성": ["구력+20"], "기술": ["맹자왈, 유학 Lv2"], "영향": ["처세-10"], "desc": "유가의 전신 맹자가 열국을 주유할 때 설전으로 군웅을 제압하고, 순창설검(脣槍舌劍)으로 구두 공격을 가하여 중원을 평정한 어록. 출처는 알 수 없으나, 야사에 따르면 장기의 ‘포’는 사실 맹자의 입을 가리키는 것으로, 멀리서도 사람을 죽일 수 있으며, 무서운 점은 방위…"}, "남궁풍류선": {"cat": "기타", "score": "25", "cond": "수양≥60", "src": "1. 용상 첫 만남에서 나쁜 남자를 도와 전진 제자를 물리친 후 획득\n2. 사사형이 판매 (공동파에 유학을 가지 않을시 제2년 3월 상순 후)", "속성": ["권장+5, 암기+3, 방어+5"], "영향": ["수양+5"], "desc": "천하에 이름난 남궁가의 학문은 겉보기에 부채를 살랑살랑 흔드는 것 같아 바람에도 흔들리지 않을 듯한 유아한 모습이지만, 실상은 결코 만만치 않다. 부채법은 공격과 방어가 일체되어 있어, 부채 손잡이로는 혈을 찌를 수 있고, 부채면은 나비처럼 날아 후속 공격을 숨길 수 …"}, "공동현병단법": {"cat": "기타", "score": "50", "cond": "학문＞40", "src": "공동파에 유학 중 철권문에 가입하여 계절 시험에서 2승 후 세번째 전투에서 패배할 시 획득", "속성": ["학문+6"], "영향": ["수양-10, 처세+10"], "기타": ["단조 +150"], "desc": "공동사문의 비전 기병 제조법이 기록되어 있다. 그 안에는 정교한 기교와 신묘한 기술이 담겨 있다. 자모원앙월, 기관거, 구승비조 등이 모두 기록되어 있다. 당신이 이런 무기를 사용하지 않더라도, 만들어서 연구하면 자신의 기예를 정진할 수 있을 것이다."}, "남궁무비론": {"cat": "기타", "score": "80", "cond": "학문＞30", "src": "강릉 포위전 중, 배회하다를 선택, 남궁원과 윤지평의 바둑 사건에서 돈을 요구하지 않는다를 선택, 이후 남궁원과의 싸움에서 버티기(체력 80% 이상) 성공 혹은 승리시 획득", "속성": ["학문+10"], "기술": ["부동여산, 전술 Lv1, 의술 Lv1"], "desc": "남궁고조, 무림맹주 남궁지의 친필 초본. 필력이 웅건하여, 한 획 한 획이 마치 천군을 휩쓸 듯하니, 항상 남궁 일족이 베껴 쓰며 글씨 연습할 때 참조하곤 한다. 비록 무공은 기록되어 있지 않으나, 남궁지의 평생 깨달음을 잡다하게 기록해 놓았으니, 병법, 학문, 의술,…"}, "온양활혈부": {"cat": "기타", "score": "50", "cond": "음양＞60", "src": "사사형이 판매 (제1년 4월 상순 후)", "속성": ["체력+10, 내력+5"], "기술": ["의술 Lv1"], "영향": ["음양+10"], "desc": "니교 천도의 마교심법. 의서에서 발전된 양생 기공으로, 중의학의 ‘온법’을 기초로 하여 따뜻하고 매운 성질의 약물로 혈자리를 뜸질하여 한기를 몰아내고, 기를 보충하고 혈을 기르는 데에도 효과적이다. 매우 영험하여 양기를 회복시키는 효과가 있다."}, "비급천금요방": {"cat": "기타", "score": "50", "cond": "학문＞10", "src": "사사형이 판매 (제1년 4월 상순 후)", "속성": ["학문+10"], "기술": ["서여림, 의술 Lv1"], "desc": "약왕 손사막이 저술한, 경험방과 경방이 모두 갖춰진 의학의 대작이다. 이 책은 《황제내경》의 장부학설을 기반으로 하여, 의론, 의방, 약물 사용법, 침구를 망라하고 있으며, 총 230문에 5,300여 개의 처방을 담고 있다. 서두의 《대의정성》이라는 글에서는 먼저 의덕…"}, "상한잡병론": {"cat": "기타", "score": "50", "cond": "학문＞10", "src": "사사형이 판매 (제1년 4월 상순 후)", "속성": ["학문+10"], "기술": ["서여림, 의술 Lv1"], "desc": "동한의 명의 장중경이 저술한 것으로, 한의학의 고전이다. 원전은 전쟁으로 인해 유실되었고, 이 책은 후대 사람들이 《상한론》과 《금궤요략》을 모아 편찬한 것이다."}, "당문약전": {"cat": "기타", "score": "50", "cond": "-", "src": "1. 이사형의 호감도가 3성 이상일 때, 강릉 포위전 후 자동 획득\n2. 사사형이 판매 (제2년 11월 상순 후, 약국 개방 필수)", "속성": ["항독+15, 항마+15"], "기술": ["의술 Lv1"], "desc": "당문 조상 대대로 전해 내려오는 의서로, 세상에서 유일하게 독을 약으로 사용하는 의서이다. 묘강과 불가의 학설을 융합하여, 한 그릇의 물에 8만 4천 마리의 벌레가 있다고 보며, 벌레는 곧 독이며, 또한 오행육합으로 나뉘어 오장육부에 대응한다. 많으면 해롭고, 적으면 …"}, "송사선집": {"cat": "기타", "score": "25", "cond": "학문＞10", "src": "공동파에 유학하여 현공문에 가입 후 계절 시험에서 3승 후 획득, 위국의 호감도가 2성 이하일 때", "속성": ["학문+10"], "영향": ["수양+5, 성정&처세=50"], "desc": "위국이 엄선한 당대 걸출한 문인들의 시집으로, 송사 100곡을 발췌하여 공평하게 정리하고 말씀을 거울처럼 비추었다. 수록된 작품이 모두 명가의 작품은 아니지만, 반드시 걸작들이다. 이 책은 위국이 손수 베낀 것으로, 글씨가 아름답고 고운데 마치 미녀가 꽃을 꽂은 듯하고…"}, "태평성혜방": {"cat": "기타", "score": "50", "cond": "학문 20+", "src": "1. 1년차 9월 중순, 이사형의 호감도가 3성 이상일 때, 남자 제자 방에서 깨어나지 않고 잠든다 선택 후 이사형을 도와주다 선택\n2. 2년차 2월 중순, 이사형의 호감도가 3성 이상일 때, \"너무 큰 대가\" 선택 후 획득", "속성": ["항독+15, 항마+15"], "기술": ["의술 Lv1"], "desc": "태종황제의 칙명 하에 한림의관이 편찬한 의료서적이다. 진법, 처방 용약, 오장의 여러 병, 내과, 외과, 부인과, 소아과, 복식(服食), 단약(丹), 외익(外益), 침구(針灸) 등의 내용을 포함한다. 원본은 족히 백 개의 책에 달하며, 당신이 얻은 것은 단지 개요일 뿐…"}, "난경": {"cat": "기타", "score": "50", "cond": "학문＞25", "src": "제1년 9월 중순, 당방을 구한 뒤 \"물건을 절반만 찾았다\" 선택 후 획득", "속성": ["학문+10, 항독+8, 항마+8"], "기술": ["의술 Lv1"], "desc": "전체 제목은 《황제팔십일난경》으로, 유명한 의학 저서이며, 《황제내경》의 난해한 내용과 핵심을 설명하기 위해 집필되었다. 전설적인 명의 편작이 저술한 것으로 전해지며, 「오사상간」과 「십변」 이론을 강조하고, 오장의 생극 관계를 해석하였다. 맥학, 경락, 장부 심지어 …"}, "종이접기집": {"cat": "기타", "score": "20", "cond": "-", "src": "폐사찰 당문 습격 사건에서 강경당을 선택 후 주사위로 습득", "기술": ["형의권"], "영향": ["성정-10"], "desc": "예부터 지금까지 유행하는 온갖 종이접기 방법이 담겨 있다. 종이상자, 종이배, 종이개구리, 종이학, 종이물고기, 종이꽃, 종이칼은 물론 종이로 만든 구름사다리까지 접을 수 있다. 그림은 세밀하고 설명은 명쾌하니, 이 책 한 권이면 누구든 종이접기의 달인이 될 수 있을 것이다."}, "증류본초": {"cat": "기타", "score": "-", "cond": "-", "src": "?", "기타": ["현재 효과 없음"], "desc": "송나라 시대의 중요한 의학 서적으로, 여러 가지 약초 그림과 설명을 함께 실었다."}, "눈싸움·교전수칙": {"cat": "기타", "score": "25", "cond": "-", "src": "엽운상루트 9월 하순 이전에 청성파 수련3번시 발생하는 이벤트에서 엽운상 호감도 4 이상일시 무공비급 획득 이벤트 진행 직전에 얻게됨", "속성": ["암기+5"], "기술": ["전술 Lv1, 사상전 Lv1"], "영향": ["도덕-"], "desc": "저자는 엽운상으로, 글씨가 매우 단정하고 필체에 어린아이 같은 천진함이 묻어나 그녀의 성격과 닮았다. 이 책에는 그녀의 눈싸움 비법이 적혀있으며, 그럴듯하게 《정공》과 《기습》 두 편으로 나누어져 있지만, 대부분 초식은 그녀가 상상해낸 것이다. 눈덩이에 돌이나 애벌레를…"}, "당세사선": {"cat": "기타", "score": "25", "cond": "학문≥25 혹은 수양≥40", "src": "청성파 유학후 첫 상풍관 입장시 청성파 장로를 통해 자동 획득", "속성": ["학문+6"], "영향": ["수양+, 처세-"], "desc": "매우 새 책으로, 여러 번의 우여곡절 끝에 당신 손에 들어왔다. 앞부분에는 근대 유명한 시인들의 명사(名詞), 명구(名句)가 실려있으며, 안수, 범중엄, 구양수, 유영, 삼소 등 재자들의 걸작이 포함되어 있다. 뒷부분에는 당대 문인들의 작품이 수록되어 있는데, 마지막 …"}, "구전잔편": {"cat": "기타", "score": "100", "cond": "불학 Lv2, 심상＞60", "src": "엽운상 루트에서 당방으로부터 획득", "속성": ["내력+15"], "기술": ["적멸삼마지 Lv1"], "영향": ["수양+, 성정+"], "desc": "극락교의 진교삼보 중 하나인 《구전윤회대법》이 기록된 비급 중 일부, 이 책은 상권에 불과하며, 심법을 다루고 있지만 운공하는 법문은 온전치 않다."}, "화염산단보": {"cat": "기타", "score": "50", "cond": "-", "src": "공동파 유학하지 않고 집을 떠난 이후 대장간에서 적 처치후 획득", "속성": ["학문+8"], "영향": ["단조+40"], "desc": "화염산검각이 제작한 온갖 병기 및 철물의 도보이자 비전의 단조 비결 또한 담겨있다 서책에는 다양한 금속과 합금의 특성과 배합법, 그리고 화염산 지역의 지열을 이용한 제련방볍(퇴화 담금질 불림 등)이 기록되어있어 당신이 익히 아는 당문의 제련법 보다 오히려 더욱 정교하고 정통적이다."}, "매향청공": {"cat": "기타", "score": "25", "cond": "없음", "src": "사사형의 구슬치기 2등상 경품으로 습득", "속성": ["도검 +5"], "desc": "누군가가 쓴 요리책. 기상천외한 요리가 숱하게 기록되어 있다. 한식(寒食)편, 족식(足食)편, 편식편으로 나뉘며, 저잣거리 주전부리부터 산해진미까지 없는 것이 없다."}, "파금책": {"cat": "기타", "score": "80", "cond": "-", "src": "2년 10월 상순 우소매를 따라 양양으로 따라감. 별채에 있는 동안 맹공의 숨겨진 호감도를 올리는 행동을 거친 뒤, 연병장에서 스스로 자청하여 나선다를 선택하고 금나라 무림인에게 승리한 뒤 맹공에게 선물받음", "속성": ["학문+12"], "기술": ["전술 Lv2, 사상전 Lv1"], "영향": ["성정+"], "desc": "전해지는 바에 의하면, 무목왕 악비가 종군하며 남긴 기록에 훗날 맹공이 빠진 부분을 보완하고 실전 사례를 더하니, 비로소 그 체계와 정수가 온전히 갖추어졌다고 한다. 계책 수립과 정세 판단, 공격과 방어, 병사 훈련과 장수 운용, 진형 배치와 교전에 이르기까지 빠짐없이…"}}, "skills": {"용음공": {"cat": "구공 기술", "eff": "축기 2 이상일 때, 구공이 창룡음으로 변경됨.\n명령 창룡음 : 기력 20 소모, 구공 적중 시 적에게 체력 피해를 입힘.\n만리붕정이나 금향궁 등 음공 사용자에 대항할 수 있다.", "src": "내공 : 용음공"}, "호소공": {"cat": "구공 기술", "eff": "축기 2 이상일 때, 구공이 호소후로 변경됨.\n명령 호소후 : 기력 20 소모, 구공 적중 시 적에게 체력 피해를 입힘.\n만리붕정이나 금향궁 등 음공 사용자에 대항할 수 있다.", "src": "내공 : 호소공"}, "맹자왈": {"cat": "구공 기술", "eff": "적이 분노 상태일 때, 맹자왈 효과를 획득하며 적이 분노 상태를 잃을 때까지 유지됨.\n맹자왈 상태 : 구공 명령이 전신어록으로 변경됨.\n명령 전신어록 : 이 회차에 적의 행동을 무효화하고 내상 디버프를 부여함.\n내상 : 기력을 소모할 때, 동일한 양의 생명력을 동시에 잃음, 3회차 지속.", "src": "기타 : 전신어록"}, "핵조정": {"cat": "구공 기술", "eff": "기력 20 이상일 때, 구공 명령이 핵조정으로 변경됨.\n명령 핵조정 : 기력 10 소모, 구공 후 핵조정 상태를 획득함.\n핵조정 상태 : 이 상태가 제거될 때, 대량의 피해를 입힘, 1회차 지속.", "src": "기타 : 강호귀역록·속편"}, "열화선": {"cat": "구공 기술", "eff": "분노 시, 찌르기 대신 구공만 사용 가능, 적에게 연소 상태를 유발함.\n연소 : 매 회차마다 현재 생명력의 7%를 잃음, 3회차 지속.", "src": "내공 : 열화선"}, "번랑도법": {"cat": "찌르기 기술", "eff": "찌르기 명중 시, 번랑도법 상태를 획득.\n번랑도법 상태 : 찌르기 명령이 추격으로 변경, 1회차 지속.\n명령 추격 : 30% 확률로 균형 상실 디버프 발생.\n균형 상실 : 경공 -50%, 2회차 지속.", "src": "도검 : 번랑도법"}, "주구권": {"cat": "찌르기 기술", "eff": "상대 기력이 자신보다 낮을 때, 주구권 상태를 획득.\n주구권 상태 : 찌르기 명령이 추격으로 변경.\n명령 추격 : 찌르기에 현재 기력의 추가 피해가 발생.", "src": "권장 : 주구권"}, "탈백유령조": {"cat": "찌르기 기술", "eff": "축기 2 이상일 때, 찌르기 명령이 탈백유령조로 변경.\n명령 탈백유령조 : 기력 15 소모, 균형 상실 상태 발생.\n균형 상실 : 경공 -50%, 2회차 지속.", "src": "권장 : 탈백유령조"}, "설산비홍조": {"cat": "찌르기 기술", "eff": "축기 2 이상일 때, 찌르기 명령이 설산비홍조로 변경.\n명령 설산비홍조 : 기력 8 소모, 균형 상실 상태 발생.\n균형 상실 : 경공 -50%, 2회차 지속.", "src": "권장 : 설산비홍조"}, "석회분": {"cat": "막을 준비 기술", "eff": "기력이 20 이상일 때, 막을 준비 명령이 석회분으로 변경.\n명령 석회분 : 기력 20을 소모하여 적에게 실명 상태 부여.\n실명 : 적의 찌르기, 암기, 절초가 30% 확률로 빗나감, 3턴 지속", "src": "기타 : 강호귀혹록"}, "금종조": {"cat": "막을 준비 기술", "eff": "기력이 20 이상일 때, 막을 준비 명령이 금종조로 변경.\n명령 금종조 : 10 기력 소모, 금종조 사용 후 호체기조 상태를 획득\n호체기조 : 내력의 50%만큼 방어력이 추가로 증가, 적의 찌르기 및 절초 피해의 75%~100%를 반사, 이 효과는 반사 효과가 발동될 때까지 지속된다.", "src": "내공 : 금종조"}, "선학미종보": {"cat": "막을 준비 기술", "eff": "공격을 성공적으로 방어한 후 선학미종 상태 획득.\n선학미종 : 경공의 50%만큼 회피 확률이 추가로 증가, 2턴 지속.", "src": "권장 : 선학미종권"}, "귀원": {"cat": "막을 준비 기술", "eff": "연격 수가 2 이상일 때, 막을 준비 명령을 귀원으로 변경.\n명령 귀원 : 현재 연격 수에 따라 최대 5레벨까지 호체기조 상태 획득.\n호체기조 : 내력의 50%만큼 방어력이 추가로 증가, 찌르기 및 절초 피해의 75%~100%를 반사, 이 효과는 반사 효과가 발동될 때까지 지속된다.", "src": "내공 : 혼원동자기"}, "고영신공": {"cat": "막을 준비 기술", "eff": "기력이 20 이상일 때, 막을 준비 명령이 고영신공으로 변경.\n명령 고영신공 : 15 기력 회복, 체력 10% 회복, 호체기조 상태를 획득.\n호체기조 : 내력의 50%만큼 방어력이 추가로 증가, 찌르기 및 절초 피해의 75%~85%를 반사, 이 효과는 반사 효과가 발동될 때까지 지속된다.", "src": "내공 : 고영신공·상권"}, "점파운관": {"cat": "절초 기술", "eff": "연격 수가 2를 초과하면, 절초가 점파운관으로 변한다.\n명령 점파운관 : 12 기력을 소모하며, 2회의 피해를 준다. 현재 연격 수에 따라 피해가 달라진다. 연격 수가 8을 초과하면, 모든 연격 수를 소모한다.", "src": "검술: 점창검보"}, "철비비권": {"cat": "절초 기술", "eff": "축기 2 이상일 때, 절초 명령이 철비비권으로 변한다.\n명령 철비비권 : 진감 상태를 유발한다.\n진감 : 방어력이 50% 감소하고, 받는 피해가 1.5배로 증가하며, 1턴 동안 지속된다.", "src": "권장: 철비신권"}, "풍뢰신각": {"cat": "절초 기술", "eff": "축기 2 이상 및 연격 수가 3 이상일 때, 절초 명령이 풍뢰신각으로 변경된다.\n명령 풍뢰신각 : 30 기력을 소모하며, 3단계의 피해를 준다. 적중 시 등공 상태를 획득한다.\n등공 : 절초 명령이 추격으로, 막기 명령이 수세로 변경되며, 1턴 동안 지속된다.\n명령 추격 : 12 기력을 소모하며, 3단계의 추가 피해를 준다.\n명령 수세 : 0 기력을 소모하며, 다른 부분은 막을 준비와 동일하다.", "src": "권장: 힘껏차기신공"}, "벽력도": {"cat": "절초 기술", "eff": "축기 2 이상일 때, 절초 명령이 운소뇌정벽력도로 변경된다.\n명령 운소뇌정벽력도 : 성격에 따라 추가 피해를 준다.\n만리붕정이나 금향궁 등 음공 사용자에 대항할 수 있다.", "src": "검술: 운소뇌정벽력도"}, "신뢰": {"cat": "절초 기술", "eff": "축기 3 이상일 때, 절초 명령이 신뢰로 변경된다.\n명령 신뢰 : 60 기력을 소모하며, 형의권 레벨에 따라 피해량이 증가한다.", "src": "권장: 뇌신각"}, "동주검법": {"cat": "절초 기술", "eff": "지원해주는 동료가 있을 때, 모든 속성이 상승. 또한 연격수가 2보다 클 때, 절초가 으로 변하며, 현재 연격 수에 따라 피해가 달라진다. 연격 수가 12를 초과하면, 모든 연격 수를 소모한다.", "src": "검술: 동주검보"}, "음양탈": {"cat": "절초 기술", "eff": "축기 2 이상일 때, 절초 명령이 음양탈로 변경된다.\n명령 음양탈 : 60 기력을 소모하며, 균형 상실을 유발한다.", "src": "내공: 음양탈"}, "검성·제일극초": {"cat": "절초 기술", "eff": "연격 수가 3을 초과하면, 절초가 로 변하며, 현재 연격 수 및 경공에 따라 피해가 달라진다. 연격 수가 12를 초과하면, 모든 연격 수를 소모한다.\n기능: 점파운관 소멸", "src": "엽운상 루트에서만 획득"}, "검성·제이극초": {"cat": "절초 기술", "eff": "연격 수가 3을 초과하면, 절초가 로 변하며, 현재 연격 수에 따라 피해가 달라지고, 추가로 기력 피해를 준다. 연격 수가 12를 초과하면, 모든 연격 수를 소모한다.\n기능: 점파운관 소멸", "src": "검성·제삼극초"}, "의술": {"cat": "명령 부가 효과 기술", "eff": "막을 준비 명령을 사용할 때, 의술 레벨 1당 최대 체력의 2%를 회복합니다.\n의술 레벨에 따라 중독/마비 축적 값을 추가로 제거합니다.\n특정 사건을 발동시키는 조건으로 사용됩니다.", "src": "권장 : 팔선지\n암기 : 오독비록\n기타 : 온양활혈부\n기타 : 비급천금요방\n기타 : 상한잡병론\n기타 : 태평성혜방\n기타 : 당문약전\n기타 : 남궁무비론\n기타 : 난경\n1년차 10월 남궁태상가주 생일잔치때 이사형 호감도 3성이상, 의술이 없고 대사형 제안에 따를시 천금방에서 Lv1 습득\n의술 Lv1~2사이일때 천면인마의 전투에 휘말린 후, 자가치유 선택시 Lv1 습득"}, "추가 암기": {"cat": "명령 부가 효과 기술", "eff": "찌르기 명령 또는 암기 명령을 사용한 후, 추가 암기 상태를 획득합니다.\n추가 암기 상태 : 이 효과가 제거될 때, 상대에게 경미한 피해를 줍니다. 이 효과는 중복될 수 있으며, 3턴 동안 지속됩니다.", "src": "암기 : 당문암기총강"}, "독공": {"cat": "명령 부가 효과 기술", "eff": "찌르기 명령으로 피해를 줄 때, 암기 명령으로 주는 중독/마비 축적 값의 50%를 추가로 적용합니다.", "src": "암기 : 오독비록"}, "절화수": {"cat": "명령 부가 효과 기술", "eff": "막을 준비 명령으로 25% 확률로 암기 명령을 무효화하며, 상대에게 겁먹음 디버프를 부여합니다.\n겁먹음 : 자연적으로 기력을 회복할 수 없으며, 3턴 동안 지속됩니다. 이 디버프는 전투 중 한 번만 받을 수 있습니다.", "src": "권장 : 염화지법\n권장 : 상비절매수\n청성파 유학 8월 하순 청성파 제자가 음식 쏟을때 주사위로 받아내기 선택지후 자동 습득"}, "철비파공": {"cat": "명령 부가 효과 기술", "eff": "상대가 찌르기 명령을 사용하고 내가 막기에 성공했을 때, 상대가 기력을 5 잃습니다.\n축기 2 이상일 때, 찌르기, 암기, 절초로 적중하면 상대가 기력을 5 잃습니다.\n축기 3 이상일 때, 구공 외 공격 명령이 70% 확률로 충격 디버프를 추가로 부여합니다.\n충격 : 방어력이 50% 감소하며, 받는 피해가 1.5배로 증가합니다. 이 효과는 1턴 동안 지속됩니다.", "src": "내공 : 철비파공"}, "축랑결": {"cat": "명령 부가 효과 기술", "eff": "찌르기, 암기, 절초 명령 사용 시 일정 확률로 실형 상태를 추가로 부여합니다. 확률은 현재 연격 횟수에 따라 달라집니다.\n실형 : 경공이 50% 감소하며, 2턴 동안 지속됩니다.", "src": "내공 : 축랑결"}, "전술": {"cat": "추가 속성 기술", "eff": "결투 중, 육감 발동 확률 증가 (확인 필요)\n전투 중, 아군 NPC 강함 증가 (확인 필요)\n특정 사건 발동 조건\n특정 스킬 효과 결정\n(max level 9)", "src": "도검 : 팔문쇄금도(Lv2)\n도검 : 점창봉법\n권장 : 사토응원박\n내공 : 양가연병조\n기타 : 손자병법(Lv5)\n기타 : 남궁무비론\n기타 : 역전혈서\n기타 : 눈싸움·교전수칙\n기타 : 파금책(Lv2)"}, "질여풍": {"cat": "추가 속성 기술", "eff": "전술 스킬 레벨에 따라 경공 속성 증가", "src": "도검 : 유성검보\n권장 : 소요유퇴법"}, "서여림": {"cat": "추가 속성 기술", "eff": "전술 스킬 레벨에 따라 매턴 자연 기력 회복량 증가", "src": "기타 : 비급천금요방\n기타 : 상한잡병론"}, "침략여화": {"cat": "추가 속성 기술", "eff": "전술 스킬 레벨에 따라 피해량 증가", "src": "내공 : 양가연병조"}, "부동여산": {"cat": "추가 속성 기술", "eff": "전술 스킬 레벨에 따라 방어 속성 증가", "src": "내공 : 남궁심법\n기타 : 남궁무비론"}, "난지여음": {"cat": "추가 속성 기술", "eff": "전술 스킬 레벨에 따라 구력 속성 증가", "src": "도검 : 점창봉법\n권장 : 사토응원박\n권장 : 나유타겁지\n기타 : 역전혈서"}, "전술유도": {"cat": "추가 속성 기술", "eff": "전술 스킬 레벨에 따라 상대방의 의도를 간파할 확률이 증가", "src": "4년 1월 선배의 지도 하에 용상과의 결투를 무승부로 끝냄"}, "전진체조": {"cat": "추가 속성 기술", "eff": "스킬 레벨에 따라 체력 수치에 기반해 내력 증가", "src": "내공 : 전진검법"}, "철포삼": {"cat": "추가 속성 기술", "eff": "체력의 2%(레벨당)에 따라 방어력 상승\n주의 : 이 스킬은 스킬 목록에 나타나지 않음, 버그로 추정됨", "src": "내공 : 금종조"}, "점창쾌검": {"cat": "추가 속성 기술", "eff": "경공의 2%(레벨당)에 따라 도검 상승", "src": "도검 : 점창검보\n도검 : 운상검법"}, "금강퇴": {"cat": "추가 속성 기술", "eff": "권장의 2%(레벨당)에 따라 경공과 방어 상승", "src": "권장 : 금강퇴"}, "용연칠절": {"cat": "추가 속성 기술", "eff": "모든 능력치의 2%(레벨당)에 따라 모든 피해 증가", "src": "권장 : 현현여의지\n내공 : 용연칠결"}, "무영조": {"cat": "추가 속성 기술", "eff": "공격 폭발 주사위 +10", "src": "권장 : 무영조"}, "오만": {"cat": "추가 속성 기술", "eff": "50% 추가 피해, 10% 추가 피해받음", "src": "권장 : 명정현검장"}, "군자의 풍모": {"cat": "추가 속성 기술", "eff": "수양 & 성격 & 처세 모두 중용일 때, 피해 20% 증가 및 20% 피해 감소", "src": "도검 : 공부자검\n도검 : 군자논검"}, "고뇌권": {"cat": "추가 속성 기술", "eff": "현재 심상 중용보다 1점 낮을 때마다 피해량 1% 증가", "src": "권장 : 고뇌권"}, "삽답유성검": {"cat": "추가 속성 기술", "eff": "결투 첫 회, 공격력이 원래의 3배로 증가", "src": "도검 : 유성검보"}, "여의경": {"cat": "추가 속성 기술", "eff": "보호막 종류 상태(즉, 호체기조)일 때, 자신 권장 수치 증가 및 추가적인 막기 확률 획득", "src": "권장 : 현현여의지\n공동파 유학을 가지 않았을 때, 4년 1월 용상과 뒷산에서 대면 시 1레벨 상승"}, "차세": {"cat": "추가 속성 기술", "eff": "회피에 성공할 때, 기력+2(레벨당) 회복", "src": "권장 : 힘껏차기신공"}, "분심화인": {"cat": "추가 속성 기술", "eff": "내력 속성이 양일 때, 매턴 독 누적치(35/50/80)를 얻고 추가로 기(5/10/20)를 회복. 음양이 극양일 경우 효과 증진.", "src": "내공 : 분심화인"}, "삼교합일": {"cat": "추가 속성 기술", "eff": "통달한 유학, 도학, 불학에 따라 내력 상승", "src": "도검 : 전진천둔검법"}, "연정화기": {"cat": "추가 속성 기술", "eff": "체력에 따라 내력 상승", "src": "내공 : 무위단법"}, "연신환허": {"cat": "추가 속성 기술", "eff": "내력 최대치에 비례해 기력 회복량 상승", "src": "내공 : 무위단법"}, "구전윤회": {"cat": "추가 속성 기술", "eff": "치명적인 공격을 막아내고, 체력을 모두 회복한다.", "src": "엽운상 루트에서 엽운상을 살리고 난 뒤 획득"}, "남궁호심결": {"cat": "추가 속성 기술", "eff": "치명적인 공격을 막아내고, 기력을 회복한다.", "src": "내공 : 남궁심법"}, "해로의 맹세": {"cat": "추가 속성 기술", "eff": "치명적인 공격을 막아내고, 기력을 회복한다.", "src": "엽운상 루트에서 남궁호심결을 Lv3까지 올린 상태로 심상 속의 남궁원을 상대로 승리 후 남궁호심결이 해로의 맹세로 교체"}, "후안무치": {"cat": "추가 속성 기술", "eff": "도덕이 낮을수록 폭발 주사위 증가", "src": "도검 : 점창봉법"}, "사상전": {"cat": "추가 속성 기술", "eff": "등급에 따라, 결투 시작 시 기본 연격 보유 및 추가 기 획득", "src": "기타: 손자병법\n기타: 눈싸움·교전수칙\n기타: 파금책\n암기: 당문암기총강"}, "점혈": {"cat": "추가 속성 기술", "eff": "공격 명중 시, 일정량의 마비 축적치 부여", "src": "권장: 상비절매수"}, "기세 파악": {"cat": "추가 속성 기술", "eff": "실전 경험에 따라 막기 확률이 상승", "src": "공동파 유학 중, 학애에서 발생하는 이벤트를 모두 본 후, 7월 중순에 다시 방문"}, "유학": {"cat": "기타", "eff": "유학 정통\n특정 비급 수련 조건 및 특정 기술의 발동 조건", "src": "도검: 군자논검\n도검: 공자검\n기타: 논어\n기타: 전신어록"}, "도학": {"cat": "기타", "eff": "도학 정통\n특정 비급 수련 조건 및 특정 기술의 발동 조건", "src": "도검: 전진검법\n권장: 첨봉삼십육로\n내공: 호소공"}, "불학": {"cat": "기타", "eff": "불학 정통\n특정 비급 수련 조건 및 특정 기술의 발동 조건", "src": "권장: 태조장권\n권장: 금강퇴\n권장: 나한권보\n내공: 금종조"}, "형의권": {"cat": "기타", "eff": "형의권 정통\n뇌신각의 피해량에 영향", "src": "권장: 매우·힘껏차기\n권장: 사토응원박\n권장: 뇌신각\n권장: 사형권\n권장: 선학미종권\n권장: 백원통비권"}, "불괴금신": {"cat": "기타", "eff": "금강조 시전 가능", "src": "내공: 금종조"}, "자아도취": {"cat": "기타", "eff": "당신 스스로 보기엔 조금 나아보인다(아주 조금) 하지만 감정이 격해지면 본모습이 드러난다\n조활의 외모가 아주 조금 나아진다", "src": "거울 보기에서 선택지에 따라 획득\n변심의 꿈 선택지 중 만난 적 없는 인물 선택"}, "적멸삼마지": {"cat": "기타", "eff": "엽운상 루트의 이벤트에서 사용", "src": "기타: 구전잔편"}, "용기": {"cat": "기타", "eff": "레벨에 따라 초기 기력 추가 획득", "src": "1.소사매 루트에서 획득\n2.장파인 루트 진행시 획득\n3.2년차 4월 욱죽의 가족을 만나러갈때 상인에게 명성->5천 전을 지급할 시 획득"}, "용자": {"cat": "기타", "eff": "평범한 당신이 비록 비틀거리며 넘어지더라도, 여전히 용감하게 인생에 도전합니다. 어떤 특수능력도 없지만, 이것이야말로 진정한 용자라 할 수 있습니다", "src": "서무림맹 결성 루트에서만 획득"}, "무기・손상": {"cat": "기타", "eff": "무기 손상", "src": "특정 인물이 사망한 상태로 서무림맹 결성 루트에서 획득 \n 예시로 구공은 찌르기에 지지만, 특수 기술인 맹자왈이 존재할 경우 분노 상태인 적의 찌르기를 강제로 취소시킬 수 있으며, 찌르기는 암기에 지지만, 특수 상태인 만용이 존재할 경우 암기의 피해를 50% 더 받는 대신 찌르기가 암기에 막히지 않는다. 회복되는 기력의 양은 구력에 비례한다. 찌르기 피해가 1.5배로 증가. 찌르기 이외의 커맨드 수행 불가. 공격 시 절반의 확률로 빗나감. 3턴 지속. 구공이 높을수록 발생 확률이 같이 높아진다. 매 턴 기력이 자동으로 회복되지 않음. 3턴 지속 단 암기의 중독과 마비 축적치는 그대로 적용된다. 암기 명중 보정(단조:암기와 장비 스탯) + 80(어려움:50)의 최소값을 가진 후 (속성: 암기 스탯−상대 경공)⁺을 더한다. 암기 적중 시 기본 중독, 마비 수치 각각 20의 최소값을 가지며, 각 턴마다 항독, 항마 수치만큼 해독된다. 그 턴에서 항독, 항마 수치가 50*n을 넘을 때마다 n단계 중독, 마비 상태이상에 걸리며, 한 턴 당 최대로 가할 수 있는 중독, 마비 수치는 피안선향 10레벨을 달성하며 달성할 수 있는 중독 50, 마비 40에 무형전 10레벨을 달성하여 얻을 수 있는 추가 중독, 마비 20, 그리고 기본 수치까지 합해서 중독 90, 마비 80이다. 적에게 만용 상태(찌르기가 암기에 막히지 않지만, 받는 암기 피해가 1.5배로 증가)가 있을 경우 예외. 적의 암기가 적중했을 경우 일정 확률로 그 피해를 막는다. 중용일 때 1레벨, 신중일 때 2레벨, 겁쟁이일 때 3레벨. 찌르기가 암기에 막히지 않는다. 보유 중인 기력에 따라 경계 등급이 부여되는데, 경계가 높을수록 더 많은 기력을 소모하고 위력이 더 증가한다. 구공에 적중당해도 절초가 취소되지는 않지만, 절초의 위력과 명중률이 절반으로 감소한다. 회합 피해 -90%, 2턴 지속 체력 피해량은 40~70가량  실명 부여 후 맞을 준비는 정상적으로 발동된다. 기타 명중률 감소 디버프와는 합연산으로 계산된다(분노 상태+실명 상태 시 빗나갈 확률은 50+30=80%) 고영신공으로 인해 발생하는 호체기조 효과는 금종조로 인해 발생하는 호체기조와 별개로 판정된다. 엽운상 루트로 진입 후, 제3년 5월 소사매의 결혼식날 잔도에서 무상조사와 조우한 뒤, 주사위에서 '한 수 아래다'를 고르고 동굴로 낙하, 이후 한담에서 '엽운상의 무공'을 골라 이야기를 나눈다. 동서 무림맹이 한차례 충돌한 제4년 2월경, 엽운상의 귓속말을 듣고 외성으로 내려가 주사위 결과로 '엽운주는 나타나지 않았다'가 나오면 엽운상이 준비해둔 방에서 깨달음을 얻는 이벤트로 획득. 이때, 점창검보만 마스터한 상태여야 하며, 동주검보는 마스터해선 안 된다. 말 그대로 효과 없음\n분류\n활협전\n 이 저작물은 크리에이티브 커먼즈 저작자표시-비영리-동일조건변경허락 2.0 대한민국 라이선스에 따라 이용할 수 있습니다."}}}</script>
+<script>
+(()=>{
+  const MG=JSON.parse(document.getElementById('mgdata').textContent);
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const br=s=>esc(s).replace(/\n/g,'<br>');
+  // 표 글자 속 무공 이름에 밑줄 달기 (흔한 낱말과 겹치는 짧은 기술 이름은 뺌)
+  const SKIP=new Set(['의술','전술','유학','불학','도학','용기','용자','형의권']);
+  const names=[...Object.keys(MG.books),...Object.keys(MG.skills).filter(s=>!MG.books[s]&&!SKIP.has(s)&&s.length>=3)]
+    .sort((a,b)=>b.length-a.length);
+  const re=new RegExp(names.map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
+  function link(root){
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.mg,.src,script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+    const list=[];while(w.nextNode())list.push(w.currentNode);
+    list.forEach(n=>{
+      const t=n.nodeValue;re.lastIndex=0;if(!re.test(t))return;re.lastIndex=0;
+      const f=document.createDocumentFragment();let i=0,m;
+      while((m=re.exec(t))){f.append(t.slice(i,m.index));const s=document.createElement('span');s.className='mg';s.dataset.k=m[0];s.tabIndex=0;s.textContent=m[0];f.append(s);i=m.index+m[0].length;}
+      f.append(t.slice(i));n.replaceWith(f);
+    });
+  }
+  link(document.querySelector('#t tbody'));
+
+  // 무공 사전 칸 채우기
+  const list=document.getElementById('mglist');
+  if(list){
+    const cats={};Object.entries(MG.books).forEach(([k,b])=>(cats[b.cat]=cats[b.cat]||[]).push([k,b]));
+    list.innerHTML=Object.entries(cats).map(([c,arr])=>'<div class="mgcat"><b>'+esc(c)+'</b>'+
+      arr.sort((a,b)=>(+b[1].score||0)-(+a[1].score||0)).map(([k,b])=>'<span class="mg chip" tabindex="0" data-k="'+esc(k)+'">'+esc(k)+'<small>'+esc(b.score)+'</small></span>').join('')+'</div>').join('');
+  }
+
+  const row=(k,v)=>'<div class="k">'+k+'</div><div>'+v+'</div>';
+  function skillHtml(x){
+    const n=x.replace(/\s*Lv\s*\d+/,'').trim();const s=MG.skills[n];
+    return '<div class="sk"><b>'+esc(x)+'</b>'+(s?'<br>'+br(s.eff):' <i>(효과 자료 없음)</i>')+'</div>';
+  }
+  function body(k){
+    const b=MG.books[k];
+    if(b){
+      let h='<div class="t">'+esc(k)+'<span>'+esc(b.cat)+' 비급 · 무학 점수 '+esc(b.score)+'</span></div>';
+      if(b['속성'])h+=row('익히면 오르는 능력치',esc(b['속성'].join(' / ')));
+      if(b['영향'])h+=row('성향 변화',esc(b['영향'].join(' / ')));
+      if(b['기타'])h+=row('효과',esc(b['기타'].join(' / ')));
+      h+=row('수련 조건',b.cond==='-'||!b.cond?'없음':br(b.cond));
+      if(b['기술']){
+        const sk=b['기술'].join(',').split(/\s*,\s*/).filter(Boolean);
+        h+='<div class="k">전투 기술과 위력</div>'+sk.map(skillHtml).join('');
+      }
+      h+=row('얻는 법',br(b.src||'?'));
+      if(b.desc)h+='<div class="d">'+esc(b.desc)+'</div>';
+      return h;
+    }
+    const s=MG.skills[k];
+    return '<div class="t">'+esc(k)+'<span>기술 · '+esc(s.cat)+'</span></div>'+row('효과와 위력',br(s.eff))+(s.src?row('얻는 곳',br(s.src)):'');
+  }
+
+  const tip=document.createElement('div');tip.id='mgtip';document.body.append(tip);
+  let pinned=null;
+  function place(el){
+    const r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
+    let x=Math.min(r.left,innerWidth-tw-8),y=r.bottom+6;
+    if(y+th>innerHeight-8)y=Math.max(8,r.top-th-6);
+    tip.style.left=Math.max(8,x)+'px';tip.style.top=y+'px';
+  }
+  function show(el){tip.innerHTML=body(el.dataset.k)+(pinned?'<div class="cl">고정됨 · 바깥을 누르거나 Esc로 닫기</div>':'<div class="cl">누르면 고정</div>');tip.style.display='block';place(el);}
+  function hide(){pinned=null;tip.style.display='none';}
+  document.addEventListener('mouseover',e=>{const el=e.target.closest('.mg');if(el&&!pinned)show(el);});
+  document.addEventListener('mouseout',e=>{const el=e.target.closest('.mg');if(el&&!pinned&&!el.contains(e.relatedTarget))tip.style.display='none';});
+  document.addEventListener('click',e=>{
+    const el=e.target.closest('.mg');
+    if(el){if(pinned===el)hide();else{pinned=el;show(el);}return;}
+    if(pinned&&!tip.contains(e.target))hide();
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape')hide();
+    if(e.key==='Enter'&&document.activeElement.classList.contains('mg')){pinned=document.activeElement;show(pinned);}
+  });
+  addEventListener('scroll',()=>{if(pinned)place(pinned);},true);
+})();
+</script>
+</body>
+</html>
